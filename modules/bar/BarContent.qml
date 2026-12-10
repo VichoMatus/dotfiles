@@ -542,6 +542,7 @@ Item { // Bar content region
         "weather": weatherComponent,
         "spacer": spacerComponent,
         "claudeUsage": claudeUsageComponent,
+        "codexUsage": codexUsageComponent,
         "geminiAppUsage": geminiAppUsageComponent,
         "geminiUsage": geminiUsageComponent,
     })
@@ -1581,6 +1582,7 @@ Item { // Bar content region
     // The right edge zone renders RTL: the first id sits nearest the screen
     // edge. `spacer` is a flexible gap.
     Component { id: claudeUsageComponent; ClaudeUsage { Layout.alignment: Qt.AlignVCenter } }
+    Component { id: codexUsageComponent; CodexUsage { Layout.alignment: Qt.AlignVCenter } }
     Component { id: geminiAppUsageComponent; GeminiAppUsage { Layout.alignment: Qt.AlignVCenter } }
     Component { id: geminiUsageComponent; GeminiUsage { Layout.alignment: Qt.AlignVCenter } }
     Component { id: timerComponent; TimerIndicator { Layout.alignment: Qt.AlignVCenter } }

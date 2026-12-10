@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 # Uso del plan de Claude (sesión 5 h y semana) para la barra de iNiR.
 # Usa el token OAuth de Claude Code solo para consultar api.anthropic.com; nunca lo imprime.
-# Salida (una línea): "<pct5h> <pct7d> <reset5h_epoch>"  o  "err <motivo>"
+# Salida (una línea): "<pct5h> <pct7d> <reset5h_epoch>", "none" si no hay sesión de Claude Code, o "err <motivo>"
 import json, os, sys, time, urllib.request
 from datetime import datetime
 try:
-    cred = json.load(open(os.path.expanduser('~/.claude/.credentials.json')))['claudeAiOauth']
+    path = os.path.expanduser('~/.claude/.credentials.json')
+    if not os.path.isfile(path):
+        print('none'); sys.exit()
+    cred = json.load(open(path))['claudeAiOauth']
     if cred.get('expiresAt', 0) / 1000 < time.time():
         print('err token-expirado'); sys.exit()
     req = urllib.request.Request('https://api.anthropic.com/api/oauth/usage', headers={

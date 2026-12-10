@@ -141,6 +141,7 @@
       ],
       "centerRight": [
         "claudeUsage",
+        "codexUsage",
         "geminiAppUsage",
         "geminiUsage"
       ],

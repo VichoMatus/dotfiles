@@ -1,5 +1,5 @@
 > [!NOTE]
-> **Fork personal de VichoMatus** basado en iNiR 2.33.0. Incluye mi notch, widgets de barra, configuración de Niri y scripts propios.
+> **Fork personal de VichoMatus** basado en iNiR 2.33.0. Incluye widgets de uso de Claude/Codex/Gemini en la barra, configuración de Niri y scripts propios.
 > Qué cambia y cómo se instala: [personal/README.md](personal/README.md). Proyecto original: [snowarch/iNiR](https://github.com/snowarch/iNiR).
 
 <p align="center">

@@ -14,7 +14,9 @@ Item {
     property bool failed: false
     implicitWidth: row.implicitWidth + 8
     implicitHeight: Appearance.sizes.barHeight
-    visible: session >= 0 || failed
+    property bool available: true
+    // Se oculta solo si la cuenta no está conectada en este equipo.
+    visible: available && (session >= 0 || failed)
 
     readonly property color textColor: Appearance.inirEverywhere ? Appearance.inir.colText : Appearance.colors.colOnLayer1
     readonly property color warnColor: Appearance.inirEverywhere ? Appearance.inir.colError : Appearance.colors.colError
@@ -25,6 +27,8 @@ Item {
         stdout: StdioCollector {
             onStreamFinished: {
                 const p = text.trim().split(/\s+/);
+                root.available = p[0] !== "none";
+                if (!root.available) return;
                 if (p[0] === "err" || p.length < 3) { root.failed = true; return; }
                 root.failed = false;
                 root.session = parseInt(p[0]); root.week = parseInt(p[1]); root.resetAt = Number(p[2]);

@@ -41,7 +41,8 @@ ColumnLayout {
     })
     readonly property var _knownIds: [
         "leftSidebarButton", "activeWindow", "resources", "media", "workspaces",
-        "clock", "utilButtons", "battery", "rightSidebarButton", "tray", "timer", "shellUpdate", "spacer", "weather"
+        "clock", "utilButtons", "battery", "rightSidebarButton", "tray", "timer", "shellUpdate", "spacer", "weather",
+        "claudeUsage", "codexUsage", "geminiUsage", "geminiAppUsage"
     ]
     readonly property var _zones: ["left", "centerLeft", "center", "centerRight", "right"]
     readonly property var _visKeys: ({
@@ -58,7 +59,8 @@ ColumnLayout {
             resources: "memory", media: "music_note", workspaces: "workspaces", clock: "schedule",
             utilButtons: "build", battery: "battery_full", rightSidebarButton: "call_to_action",
             tray: "shelf_auto_hide", timer: "timer", shellUpdate: "system_update", spacer: "space_bar",
-            weather: "cloud" })[id] || "widgets"
+            weather: "cloud", claudeUsage: "smart_toy", codexUsage: "terminal", geminiUsage: "rocket_launch",
+            geminiAppUsage: "auto_awesome" })[id] || "widgets"
     }
     function _metaLabel(id) {
         if (id === "activeWindow" && (Config.options?.bar?.modules?.taskbar ?? false))
@@ -68,7 +70,8 @@ ColumnLayout {
             workspaces: Translation.tr("Workspaces"), clock: Translation.tr("Clock"), utilButtons: Translation.tr("Utility buttons"),
             battery: Translation.tr("Battery"), rightSidebarButton: Translation.tr("Right sidebar"), tray: Translation.tr("System tray"),
             timer: Translation.tr("Timer"), shellUpdate: Translation.tr("Shell update"), spacer: Translation.tr("Flexible spacer"),
-            weather: Translation.tr("Weather") })[id] || id
+            weather: Translation.tr("Weather"), claudeUsage: "Claude (uso del plan)", codexUsage: "Codex (uso del plan)",
+            geminiUsage: "Antigravity / Gemini (uso)", geminiAppUsage: "Gemini app (uso, vía extensión)" })[id] || id
     }
     function _zoneLabel(z) {
         return ({ left: Translation.tr("Left edge"), centerLeft: Translation.tr("Center left"),

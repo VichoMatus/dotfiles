@@ -20,20 +20,18 @@ cd iNiR
 
 | Archivo | Cambio |
 |---|---|
-| `modules/bar/ClaudeUsage.qml`, `GeminiUsage.qml`, `GeminiAppUsage.qml` | Widgets de uso de Claude y Gemini en la barra |
-| `modules/bar/BarContent.qml`, `qmldir` | Registran esos widgets (`claudeUsage`, `geminiUsage`, `geminiAppUsage`) |
+| `modules/bar/ClaudeUsage.qml`, `CodexUsage.qml`, `GeminiUsage.qml`, `GeminiAppUsage.qml` | Widgets de uso de Claude, Codex y Gemini. Cada uno se oculta solo si esa cuenta no está en el equipo |
+| `modules/bar/BarContent.qml`, `qmldir`, `modules/common/widgets/BarModuleOrderEditor.qml` | Registran esos widgets; se agregan o quitan desde **Ajustes → Barra** |
 | `modules/bar/ClockWidget.qml` | Clic en el reloj abre un calendario |
 | `modules/bar/Resources.qml` | RAM en GB, CPU %, temperatura (sensor amdgpu si no hay k10temp) |
-| `modules/notch/` | Notch tipo macOS: media, volumen, brillo, notificaciones, batería |
-| `GlobalStates.qml`, `modules/onScreenDisplay/OnScreenDisplay.qml` | Volumen y brillo se envían al notch |
-| `modules/ii/ShellIiPanelsImpl.qml` | Con la barra clásica, las notificaciones las muestra el notch |
+| `modules/onScreenDisplay/OnScreenDisplay.qml` | Aviso de volumen/brillo arriba; si la barra no está fija, pegado al borde superior |
 
 **Niri** — `defaults/niri/`: mi configuración (pantallas, gaps, binds, tecla Copilot, animaciones). Se instala en la primera instalación; en actualizaciones iNiR conserva la existente.
 
 **Capa personal** — `personal/`:
 
-- `home/`: se copia a `~/` — `modo-tele`, `power-profile-auto` (+ servicio systemd), `bar-copilot-toggle`, `claude-usage`, `gemini-usage`, `gemini-usage-host`, lanzador de Modo Tele, autostart oculto de Blueman/LocalSearch, extensión de Gemini y pruebas del notch.
-- `inir-overrides.json`: ajustes que se fusionan en `~/.config/inir/config.json` (layout de barra, energía, inactividad, límite de carga, widgets).
+- `home/`: se copia a `~/` — `modo-tele`, `power-profile-auto` (+ servicio systemd), `bar-copilot-toggle`, `claude-usage`, `codex-usage`, `gemini-usage`, `gemini-usage-host`, lanzador de Modo Tele, autostart oculto de Blueman/LocalSearch y extensión de Gemini.
+- `inir-overrides.json`: ajustes que se fusionan en `~/.config/inir/config.json` (layout de barra, energía, inactividad, límite de carga, widgets, sin aviso de música).
 - `install.sh`: lo ejecutan `./setup install` y `./setup update`. Respalda en `~/.local/state/inir-personal-backups/` cualquier archivo que vaya a sobrescribir.
 
 ```bash
@@ -41,6 +39,15 @@ personal/install.sh --dry-run   # ver qué cambiaría
 personal/install.sh             # copiar archivos (no toca config.json)
 personal/install.sh --config    # además aplicar inir-overrides.json
 ```
+
+### Conectar Claude, Codex o Gemini
+
+| Widget | Qué necesita | Cómo se lee |
+|---|---|---|
+| Claude | Haber iniciado sesión en Claude Code (`~/.claude/.credentials.json`) | API de uso de Anthropic con tu sesión; el token nunca se imprime |
+| Codex | Haber usado Codex CLI al menos una vez | Último límite guardado en `~/.codex/sessions`; sin red |
+| Antigravity / Gemini | `agy` instalado | `agy -p /usage` |
+| Gemini app | Extensión instalada y abrir gemini.google.com/usage | La extensión escribe en `~/.cache/gemini-usage/app.json` |
 
 La extensión de Gemini (`~/.local/share/gemini-usage-ext/gemini-usage-bar.xpi`) se instala a mano en Firefox/Zen.
 

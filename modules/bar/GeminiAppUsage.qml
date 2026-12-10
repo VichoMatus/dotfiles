@@ -17,6 +17,8 @@ Item {
     readonly property bool warn: session >= 80 || week >= 80
     readonly property color textColor: Appearance.inirEverywhere ? Appearance.inir.colText : Appearance.colors.colOnLayer1
     readonly property color warnColor: Appearance.inirEverywhere ? Appearance.inir.colError : Appearance.colors.colError
+    // Se oculta hasta que la extensión haya enviado datos alguna vez.
+    visible: hasData
     implicitWidth: row.implicitWidth + 8
     implicitHeight: Appearance.sizes.barHeight
 

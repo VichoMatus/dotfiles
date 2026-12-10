@@ -1,6 +1,6 @@
 > [!NOTE]
-> **Fork personal de VichoMatus** basado en iNiR 2.33.0. Incluye widgets de uso de Claude/Codex/Gemini en la barra, configuración de Niri y scripts propios.
-> Qué cambia y cómo se instala: [personal/README.md](personal/README.md). Proyecto original: [snowarch/iNiR](https://github.com/snowarch/iNiR).
+> **Fork personal de VichoMatus.** Todo el shell es [iNiR](https://github.com/snowarch/iNiR), creado por **snowarch** y sus colaboradores; aquí solo se agregan mis ajustes (widgets de uso de Claude/Codex/Gemini, avisos que salen de la barra, configuración de Niri y scripts propios).
+> Qué cambia y cómo se instala: [personal/README.md](personal/README.md). Distribuido bajo GPL-3.0 como el original; el historial de commits de iNiR se conserva completo.
 
 <p align="center">
   <img src="docs/images/iris-2.32-principal.webp" alt="iNiR iRiS desktop" width="900">

@@ -59,6 +59,11 @@ git merge upstream/main     # o una etiqueta: git merge v3.2.0
 
 Los conflictos aparecerán solo en los archivos de la tabla de arriba, `defaults/niri/`, `setup` y `sdata/subcmd-install/3.files.sh` (dos ganchos pequeños que llaman a `personal/install.sh`).
 
+## Créditos
+
+- **[iNiR](https://github.com/snowarch/iNiR)** — snowarch y colaboradores. Es la base completa de este repositorio; el historial original se conserva en git.
+- iNiR a su vez se basa en *illogical-impulse* de end-4 y usa [Quickshell](https://quickshell.org) y [Niri](https://github.com/YaLTeR/niri).
+
 ## Licencia
 
 GPL-3.0, igual que iNiR. Ver `LICENSE` y `NOTICE`.

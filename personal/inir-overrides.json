@@ -275,6 +275,11 @@
     }
   },
   "notifications": {
-    "position": "topCenter"
+    "position": "topCenter",
+    "timeoutLow": 3000,
+    "timeoutNormal": 3000,
+    "timeoutCritical": 3000,
+    "ignoreAppTimeout": true,
+    "maxPopupLifetime": 3000
   }
 }

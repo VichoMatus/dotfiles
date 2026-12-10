@@ -2751,6 +2751,11 @@ run_update() {
 
     tui_success "Files synced"
 
+    # Capa personal (fork VichoMatus): no toca config.json en actualizaciones.
+    if [[ -x "${REPO_ROOT}/personal/install.sh" ]]; then
+        "${REPO_ROOT}/personal/install.sh" || tui_warn "personal/install.sh falló; ejecútalo a mano para ver el error"
+    fi
+
     # Refresh ii-pixel SDDM theme on update (keeps shipped theme in sync with fixes)
     # Interactive mode can prompt before switching Current theme; non-interactive
     # mode only refreshes the installed theme files.

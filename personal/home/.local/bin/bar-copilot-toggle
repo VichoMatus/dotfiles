@@ -1,0 +1,4 @@
+#!/bin/sh
+# Tecla Copilot: alterna la barra de iNiR entre fija (visible) y autoocultar (aparece con el mouse arriba).
+inir bar open >/dev/null 2>&1
+exec qs -p "$HOME/.config/quickshell/inir" ipc call globalActions run toggle-bar-autohide >/dev/null 2>&1

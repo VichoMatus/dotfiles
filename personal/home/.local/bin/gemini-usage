@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+# Uso de Gemini para la barra, vía `agy -p /usage` (no gasta cuota ni lee credenciales).
+# Salida: "<pct usado 5h> <pct usado semana> <reinicio 5h epoch> <reinicio semana epoch>" o "err <motivo>"
+import json, os, subprocess
+from datetime import datetime
+try:
+    cwd = os.path.expanduser('~/.cache/gemini-usage')
+    os.makedirs(cwd, exist_ok=True)
+    r = subprocess.run([os.path.expanduser('~/.local/bin/agy'), '-p', '/usage', '--output-format', 'json'],
+                       cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=45)
+    groups = json.loads(r.stdout)['command']['data']['groups']
+    b = {x['id']: x for g in groups for x in g['buckets']}
+    h, w = b['gemini-5h'], b['gemini-weekly']
+    used = lambda x: round((1 - x['remaining_fraction']) * 100)
+    ts = lambda x: int(datetime.fromisoformat(x['reset_time'].replace('Z', '+00:00')).timestamp())
+    print(used(h), used(w), ts(h), ts(w))
+except Exception as e:
+    print('err', type(e).__name__)

@@ -658,7 +658,7 @@ repair_legacy_quickshell_malloc_environment || true
 
 # Capa personal (fork VichoMatus): scripts, servicios y ajustes propios.
 if [[ -x "${REPO_ROOT}/personal/install.sh" ]]; then
-  INSTALL_FIRSTRUN="${INSTALL_FIRSTRUN}" "${REPO_ROOT}/personal/install.sh" \
+  INSTALL_FIRSTRUN="${INSTALL_FIRSTRUN}" INIR_ASK="${ask:-true}" "${REPO_ROOT}/personal/install.sh" \
     || log_warning "personal/install.sh falló; ejecútalo a mano para ver el error"
 fi
 

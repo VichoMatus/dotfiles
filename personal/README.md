@@ -42,6 +42,25 @@ personal/install.sh             # copiar archivos (no toca config.json)
 personal/install.sh --config    # además aplicar inir-overrides.json
 ```
 
+### Aplicaciones
+
+En la primera instalación (`./setup install`), al final aparece un menú para elegir qué instalar. También se puede abrir cuando quieras:
+
+```bash
+personal/apps.sh            # menú
+personal/apps.sh --list     # qué hay y qué ya está instalado
+personal/apps.sh claude codex agy   # instalar por id
+```
+
+| App | Cómo se instala |
+|---|---|
+| Claude Code, Codex CLI, Antigravity CLI (`agy`) | Instalador oficial de cada uno, en `~/.local` (sin sudo) |
+| Gemini CLI | `npm` en `~/.local` (requiere nodejs) |
+| Claude Desktop, T3 Code, Antigravity, Codex app, Zen, Vesktop, GitHub CLI, Docker | Paquetes de CachyOS/Arch o AUR con `paru`/`yay` |
+
+Docker queda activo **bajo demanda** (`docker.socket`): el daemon solo arranca cuando algo lo usa.
+Zen: `personal/install.sh` activa la descarga de pestañas inactivas en cada perfil existente; si recién lo instalaste, ábrelo una vez y vuelve a correr `personal/install.sh`.
+
 ### Conectar Claude, Codex o Gemini
 
 | Widget | Qué necesita | Cómo se lee |

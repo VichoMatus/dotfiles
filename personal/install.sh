@@ -10,6 +10,7 @@
 #   personal/install.sh            copia archivos; no toca config.json
 #   personal/install.sh --config   además fusiona los overrides en config.json
 #   personal/install.sh --dry-run  muestra qué cambiaría
+#   personal/install.sh --apps     además ofrece instalar las aplicaciones (personal/apps.sh)
 #
 # Los archivos que ya existen y son distintos se respaldan antes en
 # ~/.local/state/inir-personal-backups/<fecha>/.
@@ -23,6 +24,9 @@ BACKUP_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/inir-personal-backups/$(date +
 
 merge_config=false
 dry_run=false
+offer_apps=false
+# En la primera instalación interactiva se ofrece el menú de aplicaciones.
+[[ "${INSTALL_FIRSTRUN:-false}" == true && "${INIR_ASK:-true}" == true ]] && offer_apps=true
 # En la primera instalación de iNiR se aplican los ajustes personales.
 [[ "${INSTALL_FIRSTRUN:-false}" == true ]] && merge_config=true
 for arg in "$@"; do
@@ -30,7 +34,8 @@ for arg in "$@"; do
         --config) merge_config=true ;;
         --no-config) merge_config=false ;;
         --dry-run) dry_run=true ;;
-        -h|--help) sed -n '2,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --apps) offer_apps=true ;;
+        -h|--help) sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Opción desconocida: $arg" >&2; exit 2 ;;
     esac
 done
@@ -60,6 +65,27 @@ while IFS= read -r -d '' file; do
     copied=$((copied + 1))
     say "instalado ~/$rel"
 done < <(find "$SRC" -type f -print0 | sort -z)
+
+# Zen: descargar pestañas inactivas cuando la RAM se acaba (en cada perfil ya creado).
+# Va fuera del bloque de colores que iNiR reescribe en user.js.
+for profile in "$HOME"/.config/zen/*/ "$HOME"/.zen/*/; do
+    [[ -f "${profile}prefs.js" ]] || continue
+    user_js="${profile}user.js"
+    grep -qsF '// Personal: ahorro de RAM' "$user_js" && continue
+    if ! $dry_run; then
+        tmp="$(mktemp)"
+        cat > "$tmp" <<'ZEN'
+// Personal: ahorro de RAM (pestañas inactivas se descargan si la memoria se acaba)
+user_pref("browser.tabs.unloadOnLowMemory", true);
+user_pref("browser.tabs.min_inactive_duration_before_unload", 300000);
+user_pref("browser.sessionstore.restore_on_demand", true);
+// Personal: fin
+ZEN
+        [[ -f "$user_js" ]] && cat "$user_js" >> "$tmp"
+        install -m 644 "$tmp" "$user_js"; rm -f "$tmp"
+    fi
+    say "Zen: ahorro de RAM activado en ${profile%/} (reinicia Zen)"
+done
 
 if [[ $copied -eq 0 ]]; then
     say "archivos personales al día"
@@ -107,5 +133,14 @@ tmp.write_text(json.dumps(current, ensure_ascii=False, indent=4) + '\n')
 tmp.replace(path)
 PY
         say "ajustes personales fusionados en config.json (respaldo en $BACKUP_DIR)"
+    fi
+fi
+
+# Aplicaciones (Claude Code, Codex, Antigravity, T3 Code, Zen...): solo con terminal interactiva.
+if $offer_apps && ! $dry_run; then
+    if [[ -t 0 && -t 1 ]]; then
+        "$PERSONAL_DIR/apps.sh" || say "algunas aplicaciones no se instalaron; reintenta con personal/apps.sh"
+    else
+        say "para instalar las aplicaciones: personal/apps.sh"
     fi
 fi

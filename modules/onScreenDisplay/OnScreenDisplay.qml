@@ -31,7 +31,11 @@ Scope {
     }
     property string currentIndicator: "volume"
     property bool _syncingOpenStates: false
-    readonly property bool osdActive: GlobalStates.osdVolumeOpen || GlobalStates.osdBrightnessOpen || GlobalStates.osdMicOpen || GlobalStates.osdMediaOpen || GlobalStates.osdKeyboardLayoutOpen || GlobalStates.osdConnectionOpen
+    readonly property bool notchOwnsLevels: Config.options?.panelFamily === "ii"
+        && !(Config.options?.bar?.vertical ?? false)
+        && !["pill", "m3"].includes(Config.options?.bar?.appearanceStyle ?? "classic")
+        && (Config.options?.enabledPanels ?? []).includes("iiBar")
+    readonly property bool osdActive: (!root.notchOwnsLevels && (GlobalStates.osdVolumeOpen || GlobalStates.osdBrightnessOpen)) || GlobalStates.osdMicOpen || GlobalStates.osdMediaOpen || GlobalStates.osdKeyboardLayoutOpen || GlobalStates.osdConnectionOpen
     readonly property bool mediaOsdVisible: GlobalStates.osdMediaOpen
         && root.currentIndicator === "media"
     property bool _surfaceRetained: false
@@ -122,6 +126,10 @@ Scope {
 
     function openIndicator(indicator, autoHide) {
         if (!initialized) return;
+        if (root.notchOwnsLevels && ["volume", "brightness"].includes(indicator)) {
+            GlobalStates.notchLevelRequested(indicator, root.protectionMessage)
+            return
+        }
         root.currentIndicator = indicator;
         root.setOpenStates(
             indicator === "volume" || indicator === "voiceSearch",
@@ -214,12 +222,22 @@ Scope {
         function onOsdVolumeOpenChanged() {
             if (root._syncingOpenStates || !GlobalStates.osdVolumeOpen)
                 return;
+            if (root.notchOwnsLevels) {
+                GlobalStates.notchLevelRequested("volume", "")
+                GlobalStates.osdVolumeOpen = false
+                return
+            }
             root.currentIndicator = "volume";
             osdTimeout.restart();
         }
         function onOsdBrightnessOpenChanged() {
             if (root._syncingOpenStates || !GlobalStates.osdBrightnessOpen)
                 return;
+            if (root.notchOwnsLevels) {
+                GlobalStates.notchLevelRequested("brightness", "")
+                GlobalStates.osdBrightnessOpen = false
+                return
+            }
             root.currentIndicator = "brightness";
             osdTimeout.restart();
         }

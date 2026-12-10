@@ -63,6 +63,7 @@ Singleton {
     property real irisLevelQuietUntil: 0
     function quietIrisLevels(): void { root.irisLevelQuietUntil = Date.now() + 700 }
     property bool osdBrightnessOpen: false
+    signal notchLevelRequested(string kind, string message)
     property bool osdVolumeOpen: false
     property bool osdMicOpen: false
     property bool osdMediaOpen: false

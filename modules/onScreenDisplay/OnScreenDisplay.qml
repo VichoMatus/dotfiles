@@ -421,6 +421,8 @@ Scope {
                             implicitHeight: protectionMessageBackground.implicitHeight
                             implicitWidth: protectionMessageBackground.implicitWidth
                             opacity: root.protectionMessage !== "" ? 1 : 0
+                            // Personalizado: sin mensaje no ocupa alto (si no, la isla crece de más).
+                            visible: root.protectionMessage !== ""
 
                             StyledRectangularShadow {
                                 target: protectionMessageBackground

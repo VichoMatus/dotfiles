@@ -1,3 +1,7 @@
+> [!NOTE]
+> **Fork personal de VichoMatus** basado en iNiR 2.33.0. Incluye mi notch, widgets de barra, configuración de Niri y scripts propios.
+> Qué cambia y cómo se instala: [personal/README.md](personal/README.md). Proyecto original: [snowarch/iNiR](https://github.com/snowarch/iNiR).
+
 <p align="center">
   <img src="docs/images/iris-2.32-principal.webp" alt="iNiR iRiS desktop" width="900">
 </p>

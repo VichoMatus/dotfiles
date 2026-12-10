@@ -7,6 +7,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 environment {
+    // Language and locale
+    LANG "es_AR.UTF-8"
+    LANGUAGE "es_AR:es_419:es"
+    LC_COLLATE "es_AR.UTF-8"
+    LC_MESSAGES "es_AR.UTF-8"
+
     // Tell apps which compositor is running (used by xdg-desktop-portal, etc.).
     XDG_CURRENT_DESKTOP "niri"
 

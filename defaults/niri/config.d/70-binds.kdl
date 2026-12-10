@@ -35,6 +35,8 @@ binds {
 
     // Crosshair overlay toggle.
     Super+G { spawn "inir" "overlay" "toggle"; }
+    // Tecla Copilot (envía Super+Shift+F23 = XF86TouchpadOff en xkb): barra fija <-> autoocultar
+    Mod+Shift+XF86TouchpadOff repeat=false { spawn-sh "~/.local/bin/bar-copilot-toggle"; }
 
     // iNiR app launcher / overview.
     Mod+Space repeat=false { spawn "inir" "overview" "toggle"; }
@@ -81,7 +83,7 @@ binds {
     // ═══════════════════════════════════════════════════════════════════════
 
     // Close window (iNiR's close with confirmation dialog for unsaved work).
-    Mod+Q repeat=false allow-inhibiting=false { spawn "inir" "close-window"; }
+    Mod+Q repeat=false { spawn "inir" "close-window"; }
 
     // Maximize column (fills screen width, keeps gaps/bar).
     Mod+D { maximize-column; }
@@ -240,7 +242,6 @@ binds {
 
     Print      { screenshot; }
     Ctrl+Print { screenshot-screen; }
-    Mod+Print  { screenshot-screen; }
     Alt+Print  { screenshot-window; }
 
     // ═══════════════════════════════════════════════════════════════════════

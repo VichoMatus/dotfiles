@@ -19,7 +19,7 @@ input {
             //
             // If this section is empty, Niri reads xkb settings from
             // org.freedesktop.locale1 (controlled via `localectl`).
-            layout "us"
+            layout "latam"
         }
 
         // Enable numlock at login. Remove to leave it off.
@@ -70,6 +70,7 @@ input {
     // Focus windows automatically when the mouse enters them.
     // max-scroll-amount="0%" limits it to windows already fully on screen.
     // focus-follows-mouse max-scroll-amount="0%"
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 // ── Gestures ────────────────────────────────────────────────────────────────

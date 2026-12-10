@@ -541,6 +541,9 @@ Item { // Bar content region
         "shellUpdate": shellUpdateComponent,
         "weather": weatherComponent,
         "spacer": spacerComponent,
+        "claudeUsage": claudeUsageComponent,
+        "geminiAppUsage": geminiAppUsageComponent,
+        "geminiUsage": geminiUsageComponent,
     })
     // Edge zones (left/right) are RowLayouts with real slack; the centre zones
     // are content-sized pills with none. `activeWindow` only fills where there
@@ -1577,6 +1580,9 @@ Item { // Bar content region
     // renders nearest the screen edge. `spacer` is a flexible gap.
     // The right edge zone renders RTL: the first id sits nearest the screen
     // edge. `spacer` is a flexible gap.
+    Component { id: claudeUsageComponent; ClaudeUsage { Layout.alignment: Qt.AlignVCenter } }
+    Component { id: geminiAppUsageComponent; GeminiAppUsage { Layout.alignment: Qt.AlignVCenter } }
+    Component { id: geminiUsageComponent; GeminiUsage { Layout.alignment: Qt.AlignVCenter } }
     Component { id: timerComponent; TimerIndicator { Layout.alignment: Qt.AlignVCenter } }
     Component { id: shellUpdateComponent; ShellUpdateIndicator { Layout.alignment: Qt.AlignVCenter } }
     Component {

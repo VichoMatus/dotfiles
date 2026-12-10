@@ -4,6 +4,7 @@ import qs.services
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import qs.modules.sidebarRight.calendar
 
 Item {
     id: root
@@ -14,6 +15,8 @@ Item {
     readonly property string _dateFontFamily: Config.options?.bar?.clock?.dateFontFamily ?? ""
     readonly property int _datePixelSize: Config.options?.bar?.clock?.datePixelSize ?? 0
     implicitWidth: rowLayout.implicitWidth
+    // Personalizado: clic en la fecha abre un calendario emergente.
+    property bool calendarOpen: false
     implicitHeight: Appearance.sizes.barHeight
 
     // Easter egg: long-press the clock → bedtime lecture, whatever the hour
@@ -68,10 +71,32 @@ Item {
         id: mouseArea
         anchors.fill: parent
         hoverEnabled: true
-        acceptedButtons: Qt.NoButton
+        acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.calendarOpen = !root.calendarOpen
 
         ClockWidgetTooltip {
             hoverTarget: mouseArea
+            hoverActivates: !root.calendarOpen
+        }
+    }
+
+    StyledPopup {
+        id: calendarPopup
+        hoverTarget: mouseArea
+        hoverActivates: false
+        closeOnOutsideClick: true
+        active: root.calendarOpen
+        onRequestClose: root.calendarOpen = false
+
+        Item {
+            implicitWidth: 330
+            implicitHeight: calendar.implicitHeight
+            CalendarWidget {
+                id: calendar
+                anchors.left: parent.left
+                anchors.right: parent.right
+            }
         }
     }
 }

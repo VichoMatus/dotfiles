@@ -36,7 +36,8 @@ Item {
             }
         }
     }
-    Timer { interval: 300000; running: true; repeat: true; triggeredOnStart: true; onTriggered: fetch.running = true }
+    // agy arranca el agente completo (~260 MB por unos segundos): cada 15 min basta; clic = ahora.
+    Timer { interval: 900000; running: true; repeat: true; triggeredOnStart: true; onTriggered: fetch.running = true }
 
     RowLayout {
         id: row

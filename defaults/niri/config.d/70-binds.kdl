@@ -37,6 +37,8 @@ binds {
     Super+G { spawn "inir" "overlay" "toggle"; }
     // Tecla Copilot (envía Super+Shift+F23 = XF86TouchpadOff en xkb): barra fija <-> autoocultar
     Mod+Shift+XF86TouchpadOff repeat=false { spawn-sh "~/.local/bin/bar-copilot-toggle"; }
+    // Super+B (cualquier teclado): barra fija <-> autoocultar, igual que la tecla Copilot.
+    Mod+B repeat=false { spawn-sh "~/.local/bin/bar-copilot-toggle"; }
 
     // iNiR app launcher / overview.
     Mod+Space repeat=false { spawn "inir" "overview" "toggle"; }

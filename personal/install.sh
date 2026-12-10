@@ -88,7 +88,7 @@ ZEN
 done
 
 # ── Este equipo y este sistema ─────────────────────────────────────────────
-# Ajustes de un modelo concreto (pantallas, teclas del firmware, batería) viven en
+# Ajustes de un modelo concreto (pantallas, batería) viven en
 # personal/machines/<equipo>/ y solo se aplican si el equipo coincide.
 machine_dir=""
 product="$(cat "${DMI_PRODUCT_FILE:-/sys/class/dmi/id/product_name}" 2>/dev/null || true)"
@@ -106,12 +106,12 @@ first_setup=false
 { [[ "${INSTALL_FIRSTRUN:-false}" == true ]] || $merge_config; } && first_setup=true
 
 if $first_setup && [[ -d "$NIRI_DIR/config.d" ]]; then
-    # Pantallas y teclas del equipo: solo si 95-equipo.kdl sigue siendo el vacío de fábrica.
+    # Pantallas del equipo: solo si 95-equipo.kdl sigue siendo el vacío de fábrica.
     equipo_kdl="$NIRI_DIR/config.d/95-equipo.kdl"
     if [[ -n "$machine_dir" && -f "$machine_dir/niri.kdl" ]] \
         && ! grep -qsE '^[[:space:]]*(output|binds)' "$equipo_kdl"; then
         run install -m 644 "$machine_dir/niri.kdl" "$equipo_kdl"
-        say "Niri: pantallas y teclas de este equipo instaladas"
+        say "Niri: pantallas de este equipo instaladas"
     fi
 fi
 

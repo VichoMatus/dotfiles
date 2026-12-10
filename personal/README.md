@@ -75,7 +75,8 @@ Funciona en cualquier Arch (o derivado) con Niri: `git clone` + `./setup install
 
 - **Pantallas**: no van en la config general; Niri detecta resolución y escala solas. Lo propio de cada equipo va en `~/.config/niri/config.d/95-equipo.kdl` (ver `niri msg outputs`).
 - **Teclado e idioma**: en la primera instalación se usan los del sistema (`localectl`, `/etc/locale.conf`) en vez de mi `latam` / `es_AR`.
-- **Mi Zenbook** (`personal/machines/zenbook-um3406/`): pantallas, Fn+←/→ para música y límite de carga al 60 %. Solo se aplica si el modelo coincide.
+- **Mi Zenbook** (`personal/machines/zenbook-um3406/`): pantallas y límite de carga al 60 %. Solo se aplica si el modelo coincide.
+- **Fn+←/→ cambian de canción en todos los equipos** (pensado para laptops ASUS, que envían Inicio/Fin con esas teclas).
 
 Para agregar otro equipo: crear `personal/machines/<nombre>/` con `match` (texto del modelo, `cat /sys/class/dmi/id/product_name`), `niri.kdl` y, si hace falta, `inir-overrides.json`.
 

@@ -142,7 +142,7 @@ Item {
     PanelLoader { identifier: "iiBackdrop"; extraCondition: Config.options?.background?.backdrop?.enable ?? false; source: "../background/Backdrop.qml" }
     PanelLoader {
         identifier: "iiNotificationPopup"
-        extraCondition: !panelsRoot.barStock && panelsRoot.notificationStandaloneNeeded
+        extraCondition: panelsRoot.notificationStandaloneNeeded
         component: NotificationPopup {
             excludedScreenNames: panelsRoot.pillToastTakeover ? panelsRoot.pillHostScreenNames : []
         }

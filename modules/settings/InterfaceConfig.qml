@@ -710,7 +710,8 @@ ContentPage {
                         { displayName: Translation.tr("Top Right"), icon: "north_east", value: "topRight" },
                         { displayName: Translation.tr("Top Left"), icon: "north_west", value: "topLeft" },
                         { displayName: Translation.tr("Bottom Right"), icon: "south_east", value: "bottomRight" },
-                        { displayName: Translation.tr("Bottom Left"), icon: "south_west", value: "bottomLeft" }
+                        { displayName: Translation.tr("Bottom Left"), icon: "south_west", value: "bottomLeft" },
+                        { displayName: "Desde la barra", icon: "north", value: "topCenter" }
                     ]
                 }
             }

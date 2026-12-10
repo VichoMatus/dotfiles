@@ -177,7 +177,8 @@
     "topLeftIcon": "distro"
   },
   "osd": {
-    "mediaEnabled": false
+    "mediaEnabled": false,
+    "style": "island"
   },
   "background": {
     "effects": {
@@ -278,5 +279,8 @@
     "news": {
       "enable": false
     }
+  },
+  "notifications": {
+    "position": "topCenter"
   }
 }

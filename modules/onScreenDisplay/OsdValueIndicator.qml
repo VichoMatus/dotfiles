@@ -13,30 +13,34 @@ Item {
     property bool scaleIcon: false
 
     readonly property bool _zzz: Appearance.zzzEverywhere
+    // Personalizado: dentro de la isla de la barra no lleva tarjeta propia.
+    readonly property bool _island: (Config.options?.osd?.style ?? "") === "island"
 
     property real valueIndicatorVerticalPadding: 9
     property real valueIndicatorLeftPadding: 10
     property real valueIndicatorRightPadding: 20
 
-    implicitWidth: Appearance.sizes.osdWidth + 2 * Appearance.sizes.elevationMargin
-    implicitHeight: valueIndicator.implicitHeight + 2 * Appearance.sizes.elevationMargin
+    readonly property real _outerMargin: root._island ? 0 : Appearance.sizes.elevationMargin
+    implicitWidth: Appearance.sizes.osdWidth + 2 * root._outerMargin
+    implicitHeight: valueIndicator.implicitHeight + 2 * root._outerMargin
     clip: true
 
     StyledRectangularShadow {
         target: valueIndicator
-        visible: !root._zzz
+        visible: !root._zzz && !root._island
     }
     GlassBackground {
         id: valueIndicator
         anchors {
             fill: parent
-            margins: Appearance.sizes.elevationMargin
+            margins: root._outerMargin
         }
+        wallpaperBackdropEnabled: !root._island
         radius: Appearance.editorialEverywhere ? Appearance.editorial.radius : root._zzz ? Appearance.zzz.panelRadius : Appearance.rounding.full
-        fallbackColor: root._zzz ? Appearance.zzz.bg0 : Appearance.colors.colLayer0
-        inirColor: Appearance.inir.colLayer1
+        fallbackColor: root._island ? "transparent" : root._zzz ? Appearance.zzz.bg0 : Appearance.colors.colLayer0
+        inirColor: root._island ? "transparent" : Appearance.inir.colLayer1
         auroraTransparency: Appearance.aurora.popupTransparentize
-        border.width: root._zzz || auroraEverywhere || inirEverywhere ? 1 : 0
+        border.width: !root._island && (root._zzz || auroraEverywhere || inirEverywhere) ? 1 : 0
         border.color: root._zzz ? Appearance.zzz.borderColor
             : Appearance.angelEverywhere ? Appearance.angel.colCardBorder
             : inirEverywhere ? Appearance.inir.colBorder

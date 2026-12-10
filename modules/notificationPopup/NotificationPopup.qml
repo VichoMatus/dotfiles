@@ -16,6 +16,9 @@ Scope {
     readonly property string position: Config.options?.notifications?.position ?? "topRight"
     readonly property bool isTop: position.startsWith("top")
     readonly property bool isLeft: position.endsWith("Left")
+    // Personalizado: "topCenter" hace que las notificaciones salgan del centro de la barra.
+    readonly property bool island: position === "topCenter"
+        && !(Config.options?.bar?.bottom ?? false)
     readonly property var targetScreens: {
         const screens = Quickshell.screens
         const list = Config.options?.notifications?.screenList ?? []
@@ -62,7 +65,7 @@ Scope {
                 id: popupWindow
                 required property var modelData
                 screen: modelData
-                visible: (Notifications.popupList.length > 0) && !GlobalStates.screenLocked && !(GameMode.active && GameMode.suppressNotifications)
+                visible: (Notifications.popupList.length > 0 || (notificationPopup.island && notifIsland.progress > 0.001)) && !GlobalStates.screenLocked && !(GameMode.active && GameMode.suppressNotifications)
 
                 WlrLayershell.namespace: "quickshell:notificationPopup"
                 WlrLayershell.layer: WlrLayer.Overlay
@@ -77,18 +80,29 @@ Scope {
                 anchors {
                     top: notificationPopup.isTop
                     bottom: !notificationPopup.isTop
-                    left: notificationPopup.isLeft
-                    right: !notificationPopup.isLeft
+                    left: !notificationPopup.island && notificationPopup.isLeft
+                    right: !notificationPopup.island && !notificationPopup.isLeft
                 }
 
                 color: "transparent"
 
-                implicitWidth: Appearance.sizes.notificationPopupWidth
+                implicitWidth: notificationPopup.island ? notifIsland.implicitWidth : Appearance.sizes.notificationPopupWidth
                 // Add height buffer to account for Wayland compositor resize delay
                 // This prevents content clipping while the window catches up to new content size
                 implicitHeight: Math.min(listview.contentHeight + edgeMargin * 2 + heightBuffer, screen?.height * 0.8 ?? 600)
 
-                readonly property int edgeMargin: Config.options?.notifications?.edgeMargin ?? 4
+                readonly property int edgeMargin: notificationPopup.island ? notifIsland.padding : (Config.options?.notifications?.edgeMargin ?? 4)
+
+                BarIsland {
+                    id: notifIsland
+                    visible: notificationPopup.island && progress > 0.001
+                    anchors.top: parent.top
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    open: Notifications.popupList.length > 0
+                    padding: 6
+                    contentWidth: Appearance.sizes.notificationPopupWidth - 12
+                    contentHeight: listview.contentHeight
+                }
                 // Extra buffer so content isn't clipped during async Wayland resize
                 readonly property int heightBuffer: 16
 
@@ -99,9 +113,10 @@ Scope {
                         left: parent.left
                         right: parent.right
                         topMargin: popupWindow.edgeMargin
-                        leftMargin: popupWindow.edgeMargin
-                        rightMargin: popupWindow.edgeMargin
+                        leftMargin: notificationPopup.island ? notifIsland.earRadius + notifIsland.padding : popupWindow.edgeMargin
+                        rightMargin: notificationPopup.island ? notifIsland.earRadius + notifIsland.padding : popupWindow.edgeMargin
                     }
+                    opacity: notificationPopup.island ? notifIsland.contentOpacity : 1
                     // Size to content — don't stretch to fill PanelWindow
                     // The heightBuffer only enlarges the window (prevents Wayland clipping)
                     // but the listview stays content-sized so no empty space is visible

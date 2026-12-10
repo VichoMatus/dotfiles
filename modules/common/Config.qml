@@ -3051,7 +3051,7 @@ Singleton {
                 // Max popup lifetime (ms). Caps persistent notifications. 0 = no cap.
                 property int maxPopupLifetime: 30000
                 // Posición del popup de notificaciones: topRight, bottomRight, topLeft, bottomLeft
-                property string position: "topRight"
+                property string position: "topRight" // topRight, topLeft, bottomRight, bottomLeft o topCenter (isla de la barra, personalizado)
                 // Margen respecto a los bordes de pantalla (px)
                 property int edgeMargin: 4
                 // Slightly enlarge notifications when the mouse hovers over them
@@ -3064,6 +3064,8 @@ Singleton {
 
             property JsonObject osd: JsonObject {
                 property int timeout: 1000
+                // Personalizado: "island" = el aviso sale del centro de la barra; "" = estilo de iNiR
+                property string style: ""
                 property bool mediaEnabled: true
                 property list<string> screenList: []
                 property JsonObject connections: JsonObject {

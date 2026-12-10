@@ -36,6 +36,9 @@ Scope {
         && root.currentIndicator === "media"
     property bool _surfaceRetained: false
     property bool _visualOpen: false
+    // Personalizado: osd.style "island" hace que el aviso salga del centro de la barra.
+    readonly property bool islandMode: (Config.options?.osd?.style ?? "") === "island"
+        && !(Config.options?.bar?.bottom ?? false)
     property var indicators: [
         {
             id: "volume",
@@ -112,7 +115,7 @@ Scope {
 
     Timer {
         id: osdReleaseTimer
-        interval: Appearance.animation.elementMoveExit.duration + 60
+        interval: root.islandMode ? 280 : Appearance.animation.elementMoveExit.duration + 60
         repeat: false
         onTriggered: {
             if (!root.osdActive)
@@ -334,8 +337,19 @@ Scope {
                 bottom: osdRoot.barReserved ? Appearance.sizes.barHeight : 0
             }
 
-            implicitWidth: columnLayout.implicitWidth
-            implicitHeight: columnLayout.implicitHeight
+            implicitWidth: root.islandMode ? osdIsland.implicitWidth : columnLayout.implicitWidth
+            implicitHeight: root.islandMode ? osdIsland.implicitHeight : columnLayout.implicitHeight
+
+            BarIsland {
+                id: osdIsland
+                visible: root.islandMode && progress > 0.001
+                anchors.top: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
+                open: root._visualOpen
+                padding: 4
+                contentWidth: columnLayout.implicitWidth
+                contentHeight: columnLayout.implicitHeight
+            }
 
             ColumnLayout {
                 id: columnLayout
@@ -345,10 +359,10 @@ Scope {
                     || !(Config.options?.bar?.bottom ?? false)
                 property real openProgress: root._visualOpen ? 1 : 0
                 transformOrigin: entersFromTop ? Item.Top : Item.Bottom
-                scale: 0.94 + 0.06 * openProgress
-                opacity: openProgress
-                y: (1 - openProgress) * (entersFromTop ? -12 : 12)
-                visible: openProgress > 0.001
+                scale: root.islandMode ? 1 : 0.94 + 0.06 * openProgress
+                opacity: root.islandMode ? osdIsland.contentOpacity : openProgress
+                y: root.islandMode ? osdIsland.padding : (1 - openProgress) * (entersFromTop ? -12 : 12)
+                visible: root.islandMode ? osdIsland.contentOpacity > 0.001 : openProgress > 0.001
 
                 Behavior on openProgress {
                     enabled: Appearance.animationsEnabled

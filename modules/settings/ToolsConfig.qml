@@ -1451,6 +1451,17 @@ ContentPage {
 
         SettingsGroup {
             ConfigSwitch {
+                buttonIcon: "north"
+                text: "Salir desde la barra"
+                checked: (Config.options?.osd?.style ?? "") === "island"
+                onCheckedChanged: {
+                    Config.setNestedValue("osd.style", checked ? "island" : "");
+                }
+                StyledToolTip {
+                    text: "Volumen, brillo y otros avisos salen animados desde el centro de la barra superior"
+                }
+            }
+            ConfigSwitch {
                 buttonIcon: "music_note"
                 text: Translation.tr("Media OSD")
                 checked: Config.options?.osd?.mediaEnabled ?? true

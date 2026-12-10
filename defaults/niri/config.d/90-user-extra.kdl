@@ -87,11 +87,6 @@ binds {
     XF86Assistant           { spawn "inir" "bar" "toggle"; }
     Mod+Shift+XF86Assistant { spawn "inir" "bar" "toggle"; }
     Mod+Shift+F23           { spawn "inir" "bar" "toggle"; }
-
-    // ── Cambiar música con Fn + Flecha Izquierda / Derecha (Home / End) ───────
-    // En el ASUS Zenbook 14, el firmware traduce Fn+Left a Home y Fn+Right a End.
-    Home { spawn "inir" "mpris" "previous"; }
-    End  { spawn "inir" "mpris" "next"; }
 }
 
 // Keep normal inactive windows opaque; preserve the invisible tray bridge.

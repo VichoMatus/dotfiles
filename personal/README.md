@@ -69,6 +69,16 @@ Zen: `personal/install.sh` activa la descarga de pestañas inactivas en cada per
 | Codex | Haber usado Codex CLI al menos una vez | Último límite guardado en `~/.codex/sessions`; sin red |
 | Gemini (Antigravity) | `agy` instalado | `agy -p /usage` |
 
+## Instalar en otro PC
+
+Funciona en cualquier Arch (o derivado) con Niri: `git clone` + `./setup install`. Lo que depende del equipo se separa así:
+
+- **Pantallas**: no van en la config general; Niri detecta resolución y escala solas. Lo propio de cada equipo va en `~/.config/niri/config.d/95-equipo.kdl` (ver `niri msg outputs`).
+- **Teclado e idioma**: en la primera instalación se usan los del sistema (`localectl`, `/etc/locale.conf`) en vez de mi `latam` / `es_AR`.
+- **Mi Zenbook** (`personal/machines/zenbook-um3406/`): pantallas, Fn+←/→ para música y límite de carga al 60 %. Solo se aplica si el modelo coincide.
+
+Para agregar otro equipo: crear `personal/machines/<nombre>/` con `match` (texto del modelo, `cat /sys/class/dmi/id/product_name`), `niri.kdl` y, si hace falta, `inir-overrides.json`.
+
 ## Traer cambios de iNiR original
 
 ```bash

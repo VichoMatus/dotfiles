@@ -87,6 +87,51 @@ ZEN
     say "Zen: ahorro de RAM activado en ${profile%/} (reinicia Zen)"
 done
 
+# ── Este equipo y este sistema ─────────────────────────────────────────────
+# Ajustes de un modelo concreto (pantallas, teclas del firmware, batería) viven en
+# personal/machines/<equipo>/ y solo se aplican si el equipo coincide.
+machine_dir=""
+product="$(cat "${DMI_PRODUCT_FILE:-/sys/class/dmi/id/product_name}" 2>/dev/null || true)"
+for d in "$PERSONAL_DIR"/machines/*/; do
+    pattern="$(head -n1 "${d}match" 2>/dev/null || true)"
+    if [[ -n "$pattern" && "$product" == *"$pattern"* ]]; then
+        machine_dir="${d%/}"
+        say "equipo reconocido: $product ($(basename "$machine_dir"))"
+        break
+    fi
+done
+
+NIRI_DIR="${XDG_CONFIG_HOME}/niri"
+first_setup=false
+{ [[ "${INSTALL_FIRSTRUN:-false}" == true ]] || $merge_config; } && first_setup=true
+
+if $first_setup && [[ -d "$NIRI_DIR/config.d" ]]; then
+    # Pantallas y teclas del equipo: solo si 95-equipo.kdl sigue siendo el vacío de fábrica.
+    equipo_kdl="$NIRI_DIR/config.d/95-equipo.kdl"
+    if [[ -n "$machine_dir" && -f "$machine_dir/niri.kdl" ]] \
+        && ! grep -qsE '^[[:space:]]*(output|binds)' "$equipo_kdl"; then
+        run install -m 644 "$machine_dir/niri.kdl" "$equipo_kdl"
+        say "Niri: pantallas y teclas de este equipo instaladas"
+    fi
+fi
+
+if [[ "${INSTALL_FIRSTRUN:-false}" == true ]] && ! $dry_run && [[ -d "$NIRI_DIR/config.d" ]]; then
+    # Teclado: usar la distribución que ya tiene el sistema (mi config trae "latam").
+    input_kdl="$NIRI_DIR/config.d/10-input-and-cursor.kdl"
+    kb="$(localectl status 2>/dev/null | sed -n 's/.*X11 Layout: *//p' | head -n1)"
+    if [[ "$kb" =~ ^[a-z0-9,_()-]+$ && "$kb" != latam && -f "$input_kdl" ]]; then
+        sed -i -E "s/^([[:space:]]*)layout \"latam\"/\1layout \"$kb\"/" "$input_kdl"
+        say "Niri: distribución de teclado del sistema ($kb)"
+    fi
+    # Idioma: usar el del sistema (mi config trae es_AR).
+    env_kdl="$NIRI_DIR/config.d/40-environment.kdl"
+    sys_lang="$(sed -n 's/^LANG=//p' "${LOCALE_CONF:-/etc/locale.conf}" 2>/dev/null | tr -d '"' | head -n1)"
+    if [[ "$sys_lang" =~ ^[A-Za-z_]+(\.[A-Za-z0-9-]+)?$ && "$sys_lang" != es_AR.UTF-8 && -f "$env_kdl" ]]; then
+        sed -i -e "s/\"es_AR\.UTF-8\"/\"$sys_lang\"/g" -e "s/\"es_AR:es_419:es\"/\"${sys_lang%%.*}\"/" "$env_kdl"
+        say "Niri: idioma del sistema ($sys_lang)"
+    fi
+fi
+
 if [[ $copied -eq 0 ]]; then
     say "archivos personales al día"
 elif [[ $backed_up -gt 0 ]]; then
@@ -113,12 +158,13 @@ if $merge_config; then
     else
         mkdir -p "$BACKUP_DIR"
         cp -a "$INIR_CONFIG" "$BACKUP_DIR/config.json"
-        python3 -I - "$INIR_CONFIG" "$PERSONAL_DIR/inir-overrides.json" <<'PY'
+        override_files=("$PERSONAL_DIR/inir-overrides.json")
+        [[ -n "$machine_dir" && -f "$machine_dir/inir-overrides.json" ]] && override_files+=("$machine_dir/inir-overrides.json")
+        python3 -I - "$INIR_CONFIG" "${override_files[@]}" <<'PY'
 import json, sys
 from pathlib import Path
-path, overrides_path = Path(sys.argv[1]), Path(sys.argv[2])
+path = Path(sys.argv[1])
 current = json.loads(path.read_text())
-overrides = json.loads(overrides_path.read_text())
 def merge(target, source):
     for key, value in source.items():
         if isinstance(value, dict):
@@ -127,7 +173,8 @@ def merge(target, source):
             merge(target[key], value)
         else:
             target[key] = value
-merge(current, overrides)
+for overrides_path in sys.argv[2:]:   # generales primero, luego los del equipo
+    merge(current, json.loads(Path(overrides_path).read_text()))
 tmp = path.with_suffix('.json.personal-tmp')
 tmp.write_text(json.dumps(current, ensure_ascii=False, indent=4) + '\n')
 tmp.replace(path)

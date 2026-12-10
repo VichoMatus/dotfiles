@@ -1,0 +1,4 @@
+// Ajustes de ESTE equipo (pantallas, teclas propias del modelo).
+// personal/install.sh lo reemplaza en la primera instalación si reconoce el equipo
+// (ver personal/machines/). Por defecto queda vacío: Niri detecta las pantallas solo.
+// Para configurar las tuyas: `niri msg outputs` y https://niri-wm.github.io/niri/Configuration:-Outputs

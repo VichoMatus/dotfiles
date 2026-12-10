@@ -1,0 +1,8 @@
+{
+  "battery": {
+    "chargeLimit": {
+      "enable": true,
+      "threshold": 60
+    }
+  }
+}

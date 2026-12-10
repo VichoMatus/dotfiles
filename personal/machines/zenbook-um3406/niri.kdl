@@ -1,0 +1,18 @@
+// Ajustes de ESTE equipo: ASUS Zenbook 14 UM3406GA (instalado por personal/install.sh).
+// Pantallas: interna OLED + monitor HDMI a la izquierda.
+output "eDP-1" {
+    scale 1.25
+    position x=1406 y=503
+}
+
+output "HDMI-A-1" {
+    position x=-514 y=383
+    mode "1920x1080@120.001"
+}
+
+binds {
+    // Cambiar música con Fn + Flecha Izquierda / Derecha:
+    // el firmware de este Zenbook traduce Fn+Left a Home y Fn+Right a End.
+    Home { spawn "inir" "mpris" "previous"; }
+    End  { spawn "inir" "mpris" "next"; }
+}

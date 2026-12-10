@@ -20,7 +20,7 @@ cd iNiR
 
 | Archivo | Cambio |
 |---|---|
-| `modules/bar/ClaudeUsage.qml`, `CodexUsage.qml`, `GeminiUsage.qml`, `GeminiAppUsage.qml` | Widgets de uso de Claude, Codex y Gemini. Cada uno se oculta solo si esa cuenta no está en el equipo |
+| `modules/bar/ClaudeUsage.qml`, `CodexUsage.qml`, `GeminiUsage.qml` | Widgets de uso de Claude, Codex y Gemini (Antigravity). Cada uno se oculta solo si esa cuenta no está en el equipo |
 | `modules/bar/BarContent.qml`, `qmldir`, `modules/common/widgets/BarModuleOrderEditor.qml` | Registran esos widgets; se agregan o quitan desde **Ajustes → Barra** |
 | `modules/bar/ClockWidget.qml` | Clic en el reloj abre un calendario |
 | `modules/bar/Resources.qml` | RAM en GB, CPU %, temperatura (sensor amdgpu si no hay k10temp) |
@@ -30,7 +30,7 @@ cd iNiR
 
 **Capa personal** — `personal/`:
 
-- `home/`: se copia a `~/` — `modo-tele`, `power-profile-auto` (+ servicio systemd), `bar-copilot-toggle`, `claude-usage`, `codex-usage`, `gemini-usage`, `gemini-usage-host`, lanzador de Modo Tele, autostart oculto de Blueman/LocalSearch y extensión de Gemini.
+- `home/`: se copia a `~/` — `modo-tele`, `power-profile-auto` (+ servicio systemd), `bar-copilot-toggle`, `claude-usage`, `codex-usage`, `gemini-usage`, lanzador de Modo Tele y autostart oculto de Blueman/LocalSearch.
 - `inir-overrides.json`: ajustes que se fusionan en `~/.config/inir/config.json` (layout de barra, energía, inactividad, límite de carga, widgets, sin aviso de música).
 - `install.sh`: lo ejecutan `./setup install` y `./setup update`. Respalda en `~/.local/state/inir-personal-backups/` cualquier archivo que vaya a sobrescribir.
 
@@ -46,10 +46,7 @@ personal/install.sh --config    # además aplicar inir-overrides.json
 |---|---|---|
 | Claude | Haber iniciado sesión en Claude Code (`~/.claude/.credentials.json`) | API de uso de Anthropic con tu sesión; el token nunca se imprime |
 | Codex | Haber usado Codex CLI al menos una vez | Último límite guardado en `~/.codex/sessions`; sin red |
-| Antigravity / Gemini | `agy` instalado | `agy -p /usage` |
-| Gemini app | Extensión instalada y abrir gemini.google.com/usage | La extensión escribe en `~/.cache/gemini-usage/app.json` |
-
-La extensión de Gemini (`~/.local/share/gemini-usage-ext/gemini-usage-bar.xpi`) se instala a mano en Firefox/Zen.
+| Gemini (Antigravity) | `agy` instalado | `agy -p /usage` |
 
 ## Traer cambios de iNiR original
 

@@ -61,15 +61,6 @@ while IFS= read -r -d '' file; do
     say "instalado ~/$rel"
 done < <(find "$SRC" -type f -print0 | sort -z)
 
-# Host de mensajería nativa para la extensión de Gemini (Firefox/Zen).
-host_json="$HOME/.mozilla/native-messaging-hosts/gemini_usage_bar.json"
-host_content="{\"name\":\"gemini_usage_bar\",\"description\":\"Uso de Gemini para la barra\",\"path\":\"$HOME/.local/bin/gemini-usage-host\",\"type\":\"stdio\",\"allowed_extensions\":[\"gemini-usage-bar@local\"]}"
-if [[ ! -f "$host_json" ]] || [[ "$(cat "$host_json")" != "$host_content" ]]; then
-    run mkdir -p "$(dirname "$host_json")"
-    if ! $dry_run; then printf '%s\n' "$host_content" > "$host_json"; fi
-    say "instalado host nativo de Gemini"
-fi
-
 if [[ $copied -eq 0 ]]; then
     say "archivos personales al día"
 elif [[ $backed_up -gt 0 ]]; then

@@ -42,11 +42,11 @@ Item {
         id: row
         anchors.centerIn: parent
         spacing: 3
-        StyledText {   // ícono de Antigravity
+        StyledText {   // símbolo de Gemini
             Layout.alignment: Qt.AlignVCenter
-            text: "▲"
+            text: "✦"
             font.pixelSize: Appearance.font.pixelSize.normal
-            color: root.session >= 80 ? root.warnColor : "#34A853"
+            color: root.session >= 80 ? root.warnColor : "#4285F4"
         }
         StyledText {
             Layout.alignment: Qt.AlignVCenter
@@ -65,7 +65,7 @@ Item {
     }
     StyledToolTip {
         extraVisibleCondition: hover.containsMouse
-        text: root.failed ? "Antigravity: no se pudo leer el uso"
-            : `Antigravity (modelos Gemini) · 5 h: ${root.session}% (se reinicia ${Qt.formatTime(new Date(root.resetAt * 1000), "HH:mm")}) · semana: ${root.week}% (se reinicia ${Qt.formatDateTime(new Date(root.weekResetAt * 1000), "dd/MM HH:mm")})\nClic para actualizar`
+        text: root.failed ? "Gemini (Antigravity): no se pudo leer el uso"
+            : `Gemini (Antigravity) · 5 h: ${root.session}% (se reinicia ${Qt.formatTime(new Date(root.resetAt * 1000), "HH:mm")}) · semana: ${root.week}% (se reinicia ${Qt.formatDateTime(new Date(root.weekResetAt * 1000), "dd/MM HH:mm")})\nClic para actualizar`
     }
 }

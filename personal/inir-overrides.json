@@ -8,10 +8,8 @@
     "iiControlPanel",
     "iiDock",
     "iiLock",
-    "iiMediaControls",
     "iiNotificationPopup",
     "iiOnScreenDisplay",
-    "iiOnScreenKeyboard",
     "iiOverlay",
     "iiOverview",
     "iiPolkit",
@@ -22,12 +20,8 @@
     "iiTilingOverlay",
     "iiVerticalBar",
     "iiWallpaperSelector",
-    "iiWallpaperLauncher",
-    "iiCoverflowSelector",
     "iiClipboard",
     "iiShellUpdate",
-    "iiDashboard",
-    "iiMascotCompanion",
     "wBar",
     "wBackground",
     "wBackdrop",
@@ -41,7 +35,6 @@
     "wLock",
     "wPolkit",
     "wSessionScreen",
-    "iiBootGreeting",
     "iiRecordingOsd",
     "irisBar",
     "irisBackground",
@@ -142,7 +135,6 @@
       "centerRight": [
         "claudeUsage",
         "codexUsage",
-        "geminiAppUsage",
         "geminiUsage"
       ],
       "left": [
@@ -280,6 +272,11 @@
       "worldClock": {
         "enable": false
       }
+    }
+  },
+  "sidebar": {
+    "news": {
+      "enable": false
     }
   }
 }

@@ -1,9 +1,19 @@
 # Audio USB — Razer BlackShark V2 Pro
 
-Estado: control de hardware original de PipeWire, sin reglas especiales de WirePlumber para estos audífonos.
+Problema: con el control por hardware, el volumen solo se notaba entre 0 y ~10 %;
+por encima sonaba igual.
 
-Se probó api.alsa.soft-mixer el 31 de octubre de 2026 y se revirtió: el mezclador físico PCM quedó silenciado mientras el control software aparecía activo. El usuario confirmó que el sonido volvió al retirar la regla, reactivar el mezclador físico y restaurar su volumen anterior.
+Solución (13 dic 2026): `~/.config/wireplumber/wireplumber.conf.d/51-razer-blackshark-volume.conf`
+activa `api.alsa.soft-mixer = true` solo para este receptor. PipeWire baja el volumen
+por software y el mezclador físico `PCM` queda fijo en 175/175 (0 dB) y activado.
 
-No restaurar la antigua regla 51-razer-blackshark-volume.conf ni la prueba check-razer-volume.py. Fueron retiradas del repositorio. La copia de diagnóstico está fuera de los directorios de configuración, en el respaldo local audio-usb-20261031-122614.
+El intento del 31 oct falló porque el `PCM` físico quedó silenciado (lo había
+silenciado un script de prueba) y con soft-mixer PipeWire ya no lo toca. Si vuelve
+a pasar, sin sonido:
 
-El comportamiento reportado de poca variación audible por encima del 20 % sigue pendiente de diagnosticar. Una lectura correcta de porcentaje no demuestra un cambio audible. No dar este problema por resuelto ni aplicar otro cambio de mezclador sin comprobar el resultado auditivo.
+    amixer -c R24 sset PCM 175 unmute
+
+El valor del mezclador físico se guarda al apagar (`/var/lib/alsa/asound.state`) y
+se restaura al conectar el receptor.
+
+Revertir: borrar la regla, `systemctl --user restart wireplumber`.

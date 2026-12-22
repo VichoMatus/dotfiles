@@ -1,28 +1,70 @@
 #!/usr/bin/env python3
 # Uso del plan de Claude (sesión 5 h y semana) para la barra de iNiR.
-# Usa el token OAuth de Claude Code solo para consultar api.anthropic.com; nunca lo imprime.
-# Salida (una línea): "<pct5h> <pct7d> <reset5h_epoch>", "none" si no hay sesión de Claude Code, o "err <motivo>"
-import json, os, sys, time, urllib.request
+# Usa el token OAuth de Claude Code solo para consultar api.anthropic.com; nunca lo imprime ni lo renueva.
+# Salida (una línea): "<pct5h> <pct7d> <reset5h_epoch> <dato_epoch>", "none" si no hay sesión de Claude Code,
+# o "err <motivo>" si falla y no hay un dato guardado de las últimas 24 h.
+# La caché evita el límite de consultas (429): hay una barra por monitor y todas comparten un solo dato.
+import fcntl, json, os, sys, time, urllib.error, urllib.request
 from datetime import datetime
-try:
-    path = os.path.expanduser('~/.claude/.credentials.json')
-    if not os.path.isfile(path):
-        print('none'); sys.exit()
-    cred = json.load(open(path))['claudeAiOauth']
-    if cred.get('expiresAt', 0) / 1000 < time.time():
-        print('err token-expirado'); sys.exit()
+
+FRESH, MAX_AGE = 60, 86400
+CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'claude-usage.json')
+
+def fetch(token):
     req = urllib.request.Request('https://api.anthropic.com/api/oauth/usage', headers={
-        'Authorization': 'Bearer ' + cred['accessToken'],
+        'Authorization': 'Bearer ' + token,
         'anthropic-beta': 'oauth-2025-04-20',
         'User-Agent': 'inir-bar-usage/1.0',
     })
-    data = json.load(urllib.request.urlopen(req, timeout=10))
-    if '--raw' in sys.argv:
-        print(json.dumps(data, indent=1)); sys.exit()
+    return json.load(urllib.request.urlopen(req, timeout=10))
+
+def parse(data):
     def pct(k):
         v = (data.get(k) or {}).get('utilization'); return -1 if v is None else round(v)
     reset = (data.get('five_hour') or {}).get('resets_at')
     ts = int(datetime.fromisoformat(reset.replace('Z', '+00:00')).timestamp()) if reset else 0
-    print(pct('five_hour'), pct('seven_day'), ts)
-except Exception as e:
-    print('err', type(e).__name__)
+    return [pct('five_hour'), pct('seven_day'), ts]
+
+def main():
+    path = os.path.expanduser('~/.claude/.credentials.json')
+    if not os.path.isfile(path):
+        return 'none'
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    with open(CACHE, 'a+') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)   # la segunda barra espera y aprovecha el dato de la primera
+        f.seek(0)
+        try: c = json.load(f)
+        except ValueError: c = {}
+        now, error = time.time(), None
+        if now - c.get('at', 0) >= FRESH:
+            if now < c.get('retry_at', 0):
+                error = 'limite-de-consultas'
+            else:
+                try:
+                    cred = json.load(open(path))['claudeAiOauth']
+                    if cred.get('expiresAt', 0) / 1000 < now:
+                        error = 'token-expirado'
+                    else:
+                        c = {'at': int(now), 'usage': parse(fetch(cred['accessToken']))}
+                except urllib.error.HTTPError as e:
+                    error = f'http-{e.code}'
+                    if e.code == 429:
+                        wait = e.headers.get('retry-after') or ''
+                        c['retry_at'] = int(now) + (int(wait) if wait.isdigit() else 300)
+                except Exception as e:
+                    error = type(e).__name__
+            f.seek(0); f.truncate(); json.dump(c, f)
+    if 'usage' not in c or (error and now - c['at'] > MAX_AGE):
+        return f'err {error}'
+    session, week, reset = c['usage']
+    if reset and reset < now:   # la ventana de 5 h ya se reinició: ese porcentaje no vale
+        session, reset = 0, 0
+    return f"{session} {week} {reset} {c['at']}"
+
+if __name__ == '__main__':
+    if '--raw' in sys.argv:
+        cred = json.load(open(os.path.expanduser('~/.claude/.credentials.json')))['claudeAiOauth']
+        print(json.dumps(fetch(cred['accessToken']), indent=1))
+    else:
+        try: print(main())
+        except Exception as e: print('err', type(e).__name__)

@@ -35,3 +35,7 @@ Workspaces 1.0 Workspaces.qml
 ClaudeUsage 1.0 ClaudeUsage.qml
 CodexUsage 1.0 CodexUsage.qml
 GeminiUsage 1.0 GeminiUsage.qml
+UsageBars 1.0 UsageBars.qml
+TurboMedia 1.0 TurboMedia.qml
+TurboLyrics 1.0 TurboLyrics.qml
+BarText 1.0 BarText.qml

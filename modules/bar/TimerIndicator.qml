@@ -210,7 +210,7 @@ MouseArea {
             }
         }
 
-        StyledText {
+        BarText {
             text: root.showPinnedIdle ? Translation.tr("Timer") : root.timeText
             font.pixelSize: Appearance.font.pixelSize.small
             color: root.paused

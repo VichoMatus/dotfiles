@@ -6,6 +6,8 @@ import QtQuick.Layouts
 
 StyledPopup {
     id: popup
+    property int cpuTemp: ResourceUsage.cpuTemp
+    property bool showPower: false   // agrega consumo y tiempo de batería
 
     property QtObject resourceMonitor: ResourceUsageMonitor { active: popup.active }
 
@@ -21,11 +23,11 @@ StyledPopup {
             color: Appearance.colors.colOnSurfaceVariant
             iconSize: Appearance.font.pixelSize.large
         }
-        StyledText {
+        BarText {
             text: resourceItem.label
             color: Appearance.colors.colOnSurfaceVariant
         }
-        StyledText {
+        BarText {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignRight
             visible: resourceItem.value !== ""
@@ -49,7 +51,7 @@ StyledPopup {
             color: Appearance.colors.colOnSurfaceVariant
         }
 
-        StyledText {
+        BarText {
             anchors.verticalCenter: parent.verticalCenter
             text: headerItem.label
             font {
@@ -113,7 +115,7 @@ StyledPopup {
                 ResourceItem {
                     icon: "memory"
                     label: "CPU:"
-                    value: ResourceUsage.cpuTemp + "°C"
+                    value: popup.cpuTemp + "°C"
                 }
                 ResourceItem {
                     icon: "memory_alt"
@@ -144,6 +146,32 @@ StyledPopup {
                     value: ResourceUsage.gpuUsageAvailable
                         ? (ResourceUsage.gpuUsage > 0.8 ? Translation.tr("High") : ResourceUsage.gpuUsage > 0.4 ? Translation.tr("Medium") : Translation.tr("Low")) + ` (${Math.round(ResourceUsage.gpuUsage * 100)}%)`
                         : "--"
+                }
+            }
+        }
+
+        Column {
+            anchors.top: parent.top
+            spacing: 8
+            visible: popup.showPower && Battery.available
+
+            ResourceHeaderItem {
+                icon: "bolt"
+                label: "Energía"
+            }
+            Column {
+                spacing: 4
+                ResourceItem {
+                    icon: Battery.isCharging ? "power" : "bolt"
+                    label: Battery.isCharging ? "Carga:" : "Consumo:"
+                    value: `${Math.abs(Battery.energyRate).toFixed(1)} W`
+                }
+                ResourceItem {
+                    readonly property real secs: Battery.isCharging ? Battery.timeToFull : Battery.timeToEmpty
+                    visible: secs > 0
+                    icon: Battery.isCharging ? "battery_charging_full" : "schedule"
+                    label: Battery.isCharging ? "Llena en:" : "Queda:"
+                    value: `${Math.floor(secs / 3600)}h ${String(Math.floor((secs % 3600) / 60)).padStart(2, "0")}m`
                 }
             }
         }

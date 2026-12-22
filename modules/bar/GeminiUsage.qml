@@ -13,7 +13,8 @@ Item {
     property real resetAt: 0
     property real weekResetAt: 0
     property bool failed: false
-    implicitWidth: row.implicitWidth + 8
+    property bool bars: false   // modo turbo: logo + barras en vez de porcentajes
+    implicitWidth: bars ? meters.implicitWidth + 14 : row.implicitWidth + 8
     implicitHeight: Appearance.sizes.barHeight
     property bool available: true
     // Se oculta solo si la cuenta no está conectada en este equipo.
@@ -41,20 +42,34 @@ Item {
 
     RowLayout {
         id: row
+        visible: !root.bars
         anchors.centerIn: parent
         spacing: 3
-        StyledText {   // símbolo de Gemini
+        BarText {   // símbolo de Gemini
             Layout.alignment: Qt.AlignVCenter
             text: "✦"
             font.pixelSize: Appearance.font.pixelSize.normal
             color: root.session >= 80 ? root.warnColor : "#4285F4"
         }
-        StyledText {
+        BarText {
             Layout.alignment: Qt.AlignVCenter
             font.pixelSize: Appearance.font.pixelSize.small
             color: root.session >= 80 || root.week >= 80 ? root.warnColor : root.textColor
             text: root.failed ? "—" : `${root.session}% · ${root.week}%`
         }
+    }
+
+    UsageBars {
+        id: meters
+        visible: root.bars
+        anchors.centerIn: parent
+        icon: "google-gemini-symbolic.svg"
+        accent: "#4285F4"
+        textColor: root.textColor
+        warnColor: root.warnColor
+        first: root.session
+        second: root.week
+        failed: root.failed
     }
 
     MouseArea {

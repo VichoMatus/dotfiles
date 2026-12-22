@@ -553,7 +553,7 @@ Item {
                         return AppSearch.getIconSource(appClass)
                     }
 
-                    StyledText { // Workspace number text
+                    BarText { // Workspace number text
                         opacity: root.showNumbers
                             || ((root.alwaysShowNumbers && (!root.showAppIcons || !workspaceButtonBackground.biggestWindow || root.showNumbers))
                             || (root.showNumbers && !root.showAppIcons)

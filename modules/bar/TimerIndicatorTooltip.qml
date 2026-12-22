@@ -81,7 +81,7 @@ StyledPopup {
                 color: Appearance.colors.colOnSurfaceVariant
             }
 
-            StyledText {
+            BarText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.statusText.length > 0 ? `${root.modeText} • ${root.statusText}` : root.modeText
                 font.weight: Font.Medium
@@ -89,7 +89,7 @@ StyledPopup {
             }
         }
 
-        StyledText {
+        BarText {
             visible: root.hintText.length > 0
             text: root.hintText
             color: Appearance.colors.colOnSurfaceVariant
@@ -108,19 +108,19 @@ StyledPopup {
                 font.pixelSize: Appearance.font.pixelSize.large
             }
 
-            StyledText {
+            BarText {
                 text: Translation.tr("Time remaining:")
                 color: Appearance.colors.colOnSurfaceVariant
                 visible: root.pomodoroActive || root.countdownActive
             }
 
-            StyledText {
+            BarText {
                 text: Translation.tr("Elapsed:")
                 color: Appearance.colors.colOnSurfaceVariant
                 visible: root.stopwatchActive
             }
 
-            StyledText {
+            BarText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 color: Appearance.colors.colOnSurfaceVariant
@@ -141,12 +141,12 @@ StyledPopup {
                 font.pixelSize: Appearance.font.pixelSize.large
             }
 
-            StyledText {
+            BarText {
                 text: Translation.tr("Cycle:")
                 color: Appearance.colors.colOnSurfaceVariant
             }
 
-            StyledText {
+            BarText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 color: Appearance.colors.colOnSurfaceVariant
@@ -168,12 +168,12 @@ StyledPopup {
                 font.pixelSize: Appearance.font.pixelSize.large
             }
 
-            StyledText {
+            BarText {
                 text: Translation.tr("Laps:")
                 color: Appearance.colors.colOnSurfaceVariant
             }
 
-            StyledText {
+            BarText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 color: Appearance.colors.colOnSurfaceVariant

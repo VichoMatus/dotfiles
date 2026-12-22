@@ -23,7 +23,8 @@ Item {
     readonly property int shownPrimary: primaryReset > 0 && primaryReset < now ? 0 : primary
     readonly property int shownSecondary: secondaryReset > 0 && secondaryReset < now ? 0 : secondary
     readonly property bool warn: shownPrimary >= 80 || shownSecondary >= 80
-    implicitWidth: row.implicitWidth + 8
+    property bool bars: false   // modo turbo: logo + barras en vez de porcentajes
+    implicitWidth: bars ? meters.implicitWidth + 14 : row.implicitWidth + 8
     implicitHeight: Appearance.sizes.barHeight
     visible: available || failed
 
@@ -56,15 +57,16 @@ Item {
 
     RowLayout {
         id: row
+        visible: !root.bars
         anchors.centerIn: parent
         spacing: 3
-        StyledText {
+        BarText {
             Layout.alignment: Qt.AlignVCenter
             text: "◎"
             font.pixelSize: Appearance.font.pixelSize.normal
             color: root.warn ? root.warnColor : root.textColor
         }
-        StyledText {
+        BarText {
             Layout.alignment: Qt.AlignVCenter
             font.pixelSize: Appearance.font.pixelSize.small
             color: root.warn ? root.warnColor : root.textColor
@@ -72,6 +74,19 @@ Item {
                 : root.shownSecondary >= 0 ? `${root.shownPrimary}% · ${root.shownSecondary}%`
                 : `${root.shownPrimary}%`
         }
+    }
+
+    UsageBars {
+        id: meters
+        visible: root.bars
+        anchors.centerIn: parent
+        icon: "openai-symbolic.svg"
+        accent: root.textColor
+        textColor: root.textColor
+        warnColor: root.warnColor
+        first: root.shownPrimary
+        second: root.shownSecondary
+        failed: root.failed
     }
 
     MouseArea {

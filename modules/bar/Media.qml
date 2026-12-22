@@ -119,7 +119,7 @@ Item {
                         iconSize: Appearance.font.pixelSize.small
                         color: Appearance.colors.colOnLayer3
                     }
-                    StyledText {
+                    BarText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: Math.round(root.volumePopupValue * 100) + "%"
                         font.pixelSize: Appearance.font.pixelSize.smaller
@@ -337,7 +337,7 @@ Item {
                 spacing: titleScroller.gap
                 x: 0
 
-                StyledText {
+                BarText {
                     id: titleText
                     height: marqueeRow.height
                     verticalAlignment: Text.AlignVCenter
@@ -368,7 +368,7 @@ Item {
                 }
 
                 // Trailing copy — only present while scrolling, enters from the right.
-                StyledText {
+                BarText {
                     height: marqueeRow.height
                     verticalAlignment: Text.AlignVCenter
                     visible: titleScroller.overflowing

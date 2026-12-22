@@ -24,6 +24,8 @@ cd iNiR
 | `modules/bar/BarContent.qml`, `qmldir`, `modules/common/widgets/BarModuleOrderEditor.qml` | Registran esos widgets; se agregan o quitan desde **Ajustes → Barra** |
 | `modules/bar/ClockWidget.qml` | Clic en el reloj abre un calendario |
 | `modules/bar/Resources.qml` | RAM en GB, CPU %, temperatura (sensor amdgpu si no hay k10temp) |
+| `modules/bar/TurboMedia.qml`, `TurboLyrics.qml`, `UsageBars.qml` (nuevos) | Modo turbo (perfil de energía Performance): canción y letra animada en la barra, rendimiento en un icono con popup y uso de IA en barras |
+| `modules/bar/BarText.qml` (nuevo) | Tipografía propia de la barra: `bar.fontFamily` (vacío = la del sistema) |
 | `modules/common/widgets/BarIsland.qml` (nuevo) | Isla que sale del centro de la barra con animación propia, estilo notch |
 | `modules/onScreenDisplay/`, `modules/notificationPopup/NotificationPopup.qml` | Volumen, brillo y notificaciones salen en la isla (`osd.style: "island"`, `notifications.position: "topCenter"`); si la barra no está fija, desde el borde superior |
 | `modules/common/Config.qml`, `modules/settings/ToolsConfig.qml`, `InterfaceConfig.qml` | Opciones nuevas en Ajustes: "Salir desde la barra" y anclaje "Desde la barra" |

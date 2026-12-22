@@ -1084,6 +1084,7 @@
         "hideUpscaleNotification": false
     },
     "bar": {
+        "fontFamily": "",
         "pill": {
             "barMode": false,
             "floatOverWindows": false,

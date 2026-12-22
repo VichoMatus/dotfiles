@@ -2404,6 +2404,7 @@ Singleton {
             }
 
             property JsonObject bar: JsonObject {
+                property string fontFamily: "" // Personalizado: tipografía solo de la barra; vacío = appearance.typography.mainFont
                 // Options for bar.appearanceStyle === "pill": the morphing centre
                 // island that replaces the bar and grows on hover.
                 property JsonObject pill: JsonObject {

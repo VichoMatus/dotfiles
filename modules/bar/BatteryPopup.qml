@@ -26,7 +26,7 @@ StyledPopup {
                 color: Appearance.colors.colOnSurfaceVariant
             }
 
-            StyledText {
+            BarText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Translation.tr("Battery")
                 font {
@@ -58,11 +58,11 @@ StyledPopup {
                 color: Appearance.colors.colOnSurfaceVariant
                 iconSize: Appearance.font.pixelSize.large
             }
-            StyledText {
+            BarText {
                 text: Battery.isCharging ? Translation.tr("Time to full:") : Translation.tr("Time to empty:")
                 color: Appearance.colors.colOnSurfaceVariant
             }
-            StyledText {
+            BarText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 color: Appearance.colors.colOnSurfaceVariant
@@ -101,7 +101,7 @@ StyledPopup {
                 iconSize: Appearance.font.pixelSize.large
             }
 
-            StyledText {
+            BarText {
                 text: {
                     if (Battery.chargeState == 4) {
                         return Translation.tr("Fully charged");
@@ -114,7 +114,7 @@ StyledPopup {
                 color: Appearance.colors.colOnSurfaceVariant
             }
 
-            StyledText {
+            BarText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 color: Appearance.colors.colOnSurfaceVariant

@@ -49,7 +49,7 @@ StyledPopup {
                 iconSize: Appearance.font.pixelSize.large
                 color: Appearance.colors.colOnSurfaceVariant
             }
-            StyledText {
+            BarText {
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignLeft
                 color: Appearance.colors.colOnSurfaceVariant
@@ -67,11 +67,11 @@ StyledPopup {
                 color: Appearance.colors.colOnSurfaceVariant
                 font.pixelSize: Appearance.font.pixelSize.large
             }
-            StyledText {
+            BarText {
                 text: Translation.tr("System uptime:")
                 color: Appearance.colors.colOnSurfaceVariant
             }
-            StyledText {
+            BarText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 color: Appearance.colors.colOnSurfaceVariant
@@ -92,14 +92,14 @@ StyledPopup {
                     color: Appearance.colors.colOnSurfaceVariant
                     font.pixelSize: Appearance.font.pixelSize.large
                 }
-                StyledText {
+                BarText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Translation.tr("To Do:")
                     color: Appearance.colors.colOnSurfaceVariant
                 }
             }
 
-            StyledText {
+            BarText {
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.Wrap
                 color: Appearance.colors.colOnSurfaceVariant

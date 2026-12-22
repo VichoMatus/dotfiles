@@ -76,7 +76,7 @@ Button {
                 Layout.fillHeight: true
                 implicitHeight: closeButton.implicitHeight
 
-                StyledText {
+                BarText {
                     anchors.fill: parent
                     anchors.rightMargin: closeButton.visible ? closeButton.width + 4 : 0
                     text: root.toplevel?._sourceToplevel?.title

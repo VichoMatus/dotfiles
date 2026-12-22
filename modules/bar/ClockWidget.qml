@@ -30,9 +30,9 @@ Item {
         anchors.centerIn: parent
         spacing: Appearance.editorialEverywhere ? Math.round(8 * Appearance.editorial.spacing) : 4
 
-        StyledText {
+        BarText {
             font.family: root._timeFontFamily.length > 0
-                ? root._timeFontFamily : Appearance.font.family.main
+                ? root._timeFontFamily : (Config.options?.bar?.fontFamily || Appearance.font.family.main)
             font.pixelSize: root._timePixelSize > 0
                 ? root._timePixelSize : Appearance.font.pixelSize.large
             font.weight: Appearance.editorialEverywhere ? Appearance.editorial.titleWeight : Font.Normal
@@ -45,7 +45,7 @@ Item {
 
         Revealer {
             reveal: root.showDate
-            StyledText {
+            BarText {
                 font.pixelSize: Appearance.font.pixelSize.small
                 color: Appearance.editorialEverywhere ? Appearance.editorial.rule : Appearance.angelEverywhere ? Appearance.angel.colTextSecondary
                     : Appearance.inirEverywhere ? Appearance.inir.colText : Appearance.colors.colOnLayer1
@@ -55,9 +55,9 @@ Item {
 
         Revealer {
             reveal: root.showDate
-            StyledText {
+            BarText {
                 font.family: root._dateFontFamily.length > 0
-                    ? root._dateFontFamily : Appearance.font.family.main
+                    ? root._dateFontFamily : (Config.options?.bar?.fontFamily || Appearance.font.family.main)
                 font.pixelSize: root._datePixelSize > 0
                     ? root._datePixelSize : Appearance.font.pixelSize.small
                 color: Appearance.editorialEverywhere ? Appearance.editorial.muted : Appearance.angelEverywhere ? Appearance.angel.colText

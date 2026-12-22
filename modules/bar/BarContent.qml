@@ -492,7 +492,16 @@ Item { // Bar content region
             .map(id => id === "taskbar" && !root._layoutContainsActiveWindow ? "activeWindow" : id)
             .filter(id => id !== "taskbar")
     }
-    readonly property var _leftIds:        root._zone("left",        ["leftSidebarButton", "activeWindow"])
+    readonly property var _leftIds:        root._zone("left",        ["leftSidebarButton", "activeWindow"]).concat(["turboMedia", "turboLyrics"])
+    // Personalizado: con el perfil de energía en Performance la barra cambia a modo turbo
+    // (rendimiento en un icono con popup, canción con letra, uso de IA en barras).
+    readonly property bool turbo: PowerProfiles.profile === PowerProfile.Performance
+    readonly property bool _hasSong: {
+        const p = MprisController.activePlayer
+        // Una pestaña cualquiera del navegador trae título pero ni artista ni álbum.
+        return MprisController.titleOf(p).length > 0
+            && (MprisController.artistOf(p).length > 0 || (p?.trackAlbum ?? "").length > 0)
+    }
     readonly property var _centerLeftIds:  root._zone("centerLeft",  ["resources", "media"])
     readonly property var _centerIds:      root._zone("center",      ["workspaces"])
     readonly property var _centerRightIds: root._zone("centerRight", ["clock", "utilButtons", "battery"])
@@ -515,7 +524,11 @@ Item { // Bar content region
         if (!root._moduleVisible(id)) return false;
         if (id === "activeWindow")
             return root.taskbarEnabled || root.useShortenedForm === 0;
-        if (id === "media") return root.useShortenedForm < 2;
+        if (id === "turboLyrics")   // sin letra disponible, el espacio se libera
+            return root._moduleShown("turboMedia", "left")
+                && (LyricsService.status === "ok" || LyricsService.status === "loading");
+        if (id === "turboMedia") return root.turbo && root._hasSong && root.useShortenedForm < 2;
+        if (id === "media") return !root.turbo && root.useShortenedForm < 2;
         if (id === "utilButtons") return (Config.options?.bar?.verbose ?? true) && root.useShortenedForm === 0;
         if (id === "battery") return root.useShortenedForm < 2 && Battery.available;
         if (id === "weather") return Config.options?.bar?.weather?.enable ?? false;
@@ -531,6 +544,8 @@ Item { // Bar content region
         "activeWindow": activeWindowComponent,
         "resources": resourcesModuleComponent,
         "media": mediaModuleComponent,
+        "turboMedia": turboMediaComponent,
+        "turboLyrics": turboLyricsComponent,
         "workspaces": workspacesModuleComponent,
         "clock": clockModuleComponent,
         "utilButtons": utilButtonsModuleComponent,
@@ -579,14 +594,14 @@ Item { // Bar content region
         if (id === "activeWindow") return root._fillSlot(zone) && !root.isIslands
         if (id === "resources") return root.useShortenedForm === 2
         // Media fills up to its own width only (see _maxWidth), so it can yield in a crowded group.
-        if (id === "media") return true
+        if (id === "media" || id === "turboLyrics") return true
         return false
     }
     function _maxWidth(id, item) {
         return id === "media" && item ? item.implicitWidth : Number.POSITIVE_INFINITY
     }
     function _minWidth(id, item) {
-        return id === "media" && item ? item.minimumWidth : 0
+        return (id === "media" || id === "turboLyrics") && item ? item.minimumWidth : 0
     }
     function _fillHeight(id) {
         // Islands: filling the row's height means filling the BAR's height, which is
@@ -604,6 +619,7 @@ Item { // Bar content region
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: root.useShortenedForm === 2
             alwaysShowAllResources: root.useShortenedForm === 2
+            compact: root.turbo
         }
     }
     Component {
@@ -1343,7 +1359,7 @@ Item { // Bar content region
             // mirrored width so the two side pills stay visually balanced.
             implicitWidth: empty ? 0 : (root.layoutCompressionActive
                 ? root.compressedLeftCenterWidth
-                : (root.isIslands ? Math.min(contentWidth, root.leftCenterMaxWidth) : root._pillWidth(contentWidth, root.leftCenterMaxWidth)))
+                : (root.isIslands || root.turbo ? Math.min(contentWidth, root.leftCenterMaxWidth) : root._pillWidth(contentWidth, root.leftCenterMaxWidth)))
             clipContent: true
 
             Repeater {
@@ -1580,9 +1596,11 @@ Item { // Bar content region
     // renders nearest the screen edge. `spacer` is a flexible gap.
     // The right edge zone renders RTL: the first id sits nearest the screen
     // edge. `spacer` is a flexible gap.
-    Component { id: claudeUsageComponent; ClaudeUsage { Layout.alignment: Qt.AlignVCenter } }
-    Component { id: codexUsageComponent; CodexUsage { Layout.alignment: Qt.AlignVCenter } }
-    Component { id: geminiUsageComponent; GeminiUsage { Layout.alignment: Qt.AlignVCenter } }
+    Component { id: turboMediaComponent; TurboMedia {} }
+    Component { id: turboLyricsComponent; TurboLyrics {} }
+    Component { id: claudeUsageComponent; ClaudeUsage { bars: root.turbo; Layout.alignment: Qt.AlignVCenter } }
+    Component { id: codexUsageComponent; CodexUsage { bars: root.turbo; Layout.alignment: Qt.AlignVCenter } }
+    Component { id: geminiUsageComponent; GeminiUsage { bars: root.turbo; Layout.alignment: Qt.AlignVCenter } }
     Component { id: timerComponent; TimerIndicator { Layout.alignment: Qt.AlignVCenter } }
     Component { id: shellUpdateComponent; ShellUpdateIndicator { Layout.alignment: Qt.AlignVCenter } }
     Component {

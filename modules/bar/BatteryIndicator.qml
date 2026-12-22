@@ -30,6 +30,7 @@ MouseArea {
         id: batteryProgress
         anchors.centerIn: parent
         value: percentage
+        font.family: Config.options?.bar?.fontFamily || Appearance.font.family.main
         highlightColor: (isLow && !isCharging)
             ? (Appearance.inirEverywhere ? Appearance.inir.colError : Appearance.colors.colError)
             : (Appearance.angelEverywhere ? Appearance.angel.colText : Appearance.inirEverywhere ? Appearance.inir.colText : Appearance.colors.colOnLayer0)
@@ -63,7 +64,7 @@ MouseArea {
                         }
                     }
                 }
-                StyledText {
+                BarText {
                     Layout.alignment: Qt.AlignVCenter
                     font: batteryProgress.font
                     text: batteryProgress.text

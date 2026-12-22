@@ -212,7 +212,7 @@ Item {
             }
         }
 
-        StyledText {
+        BarText {
             Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
             font.pixelSize: Appearance.font.pixelSize.larger
             color: Appearance.angelEverywhere ? Appearance.angel.colTextSecondary

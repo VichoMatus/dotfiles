@@ -15,6 +15,8 @@ LazyLoader {
     property bool popupHovered: false
     default property Item contentItem
     property real popupBackgroundMargin: 0
+    // Sin esto el compositor abre el popup en el monitor con foco, no en el de la barra.
+    readonly property var barScreen: root.hoverTarget?.QsWindow.window?.screen ?? null
 
     signal requestClose()
 
@@ -28,12 +30,15 @@ LazyLoader {
     // (same pattern as ContextMenu / SysTrayMenu)
     // Color must be non-zero alpha so the compositor registers it as a surface,
     // but visually invisible — do not use "transparent" (alpha=0 breaks input)
-    PanelWindow {
+    // Va en una propiedad: como hijo directo caía en contentItem y el contenido real lo reemplazaba.
+    // Capa Top (no Overlay) para quedar siempre por debajo del popup.
+    readonly property var _backdrop: PanelWindow {
         id: clickOutsideBackdrop
+        screen: root.barScreen
         visible: root.active && root.closeOnOutsideClick
         color: Qt.rgba(0, 0, 0, 1/255)
         exclusiveZone: 0
-        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "quickshell:popup-catcher"
         WlrLayershell.exclusionMode: ExclusionMode.Ignore
         anchors { top: true; bottom: true; left: true; right: true }
@@ -46,6 +51,7 @@ LazyLoader {
 
     component: PanelWindow {
         id: popupWindow
+        screen: root.barScreen
         color: "transparent"
 
         HoverHandler {

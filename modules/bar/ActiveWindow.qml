@@ -129,7 +129,7 @@ Item {
         font: titleText.font
     }
 
-    StyledText {
+    BarText {
         id: appNameText
         width: root.width
         y: root.appNameBaseline - baselineOffset
@@ -141,7 +141,7 @@ Item {
         text: root.displayAppName
     }
 
-    StyledText {
+    BarText {
         id: titleText
         width: root.width
         y: root.titleBaseline - baselineOffset

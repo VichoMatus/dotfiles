@@ -49,7 +49,7 @@ Loader {
                 }
             }
 
-            StyledText {
+            BarText {
                 opacity: KeyboardIndicators.layoutVisible ? 1 : 0
                 visible: opacity > 0
                 horizontalAlignment: Text.AlignHCenter
@@ -97,7 +97,7 @@ Loader {
                 }
             }
 
-            StyledText {
+            BarText {
                 opacity: KeyboardIndicators.layoutVisible ? 1 : 0
                 visible: opacity > 0
                 horizontalAlignment: Text.AlignHCenter

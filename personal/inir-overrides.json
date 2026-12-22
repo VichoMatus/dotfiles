@@ -83,6 +83,7 @@
     "restoreOnStart": false
   },
   "bar": {
+    "fontFamily": "Space Grotesk",
     "appearanceStyle": "classic",
     "vertical": false,
     "resources": {

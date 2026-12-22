@@ -123,7 +123,7 @@ MouseArea {
             }
         }
 
-        StyledText {
+        BarText {
             text: {
                 if (ShellUpdates.isUpdating) {
                     if (ShellUpdates.updateStep > 0 && ShellUpdates.updateTotalSteps > 0) {
@@ -186,7 +186,7 @@ MouseArea {
                         }
                     }
 
-                    StyledText {
+                    BarText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: ShellUpdates.isUpdating ? Translation.tr("Updating...") : Translation.tr("iNiR Update")
                         font {
@@ -209,14 +209,14 @@ MouseArea {
                         iconSize: Appearance.font.pixelSize.large
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         text: ShellUpdates.updateStepMessage.length > 0 ? Translation.tr(ShellUpdates.updateStepMessage) : Translation.tr("Processing...")
                         color: Appearance.colors.colOnSurfaceVariant
                         elide: Text.ElideRight
                     }
-                    StyledText {
+                    BarText {
                         visible: ShellUpdates.updateStep > 0 && ShellUpdates.updateTotalSteps > 0
                         text: Translation.tr("Step") + " " + ShellUpdates.updateStep + "/" + ShellUpdates.updateTotalSteps
                         color: Appearance.colors.colOnSurfaceVariant
@@ -236,11 +236,11 @@ MouseArea {
                         iconSize: Appearance.font.pixelSize.large
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         text: ShellUpdates.repoDiverged ? Translation.tr("History:") : Translation.tr("Behind:")
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         horizontalAlignment: Text.AlignRight
@@ -269,11 +269,11 @@ MouseArea {
                         iconSize: Appearance.font.pixelSize.large
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         text: Translation.tr("Version:")
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         horizontalAlignment: Text.AlignRight
@@ -299,11 +299,11 @@ MouseArea {
                         iconSize: Appearance.font.pixelSize.large
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         text: Translation.tr("Commit:")
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         horizontalAlignment: Text.AlignRight
@@ -332,11 +332,11 @@ MouseArea {
                             ? Appearance.colors.colTertiary
                             : Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         text: Translation.tr("Branch:")
                         color: Appearance.colors.colOnSurfaceVariant
                     }
-                    StyledText {
+                    BarText {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         horizontalAlignment: Text.AlignRight
@@ -350,7 +350,7 @@ MouseArea {
                 }
 
                 // Non-main branch hint
-                StyledText {
+                BarText {
                     visible: ShellUpdates.isNonMainBranch && !ShellUpdates.isUpdating
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
@@ -361,7 +361,7 @@ MouseArea {
                     opacity: 0.85
                 }
 
-                StyledText {
+                BarText {
                     visible: ShellUpdates.repoDiverged && !ShellUpdates.isUpdating
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
@@ -383,7 +383,7 @@ MouseArea {
                         color: Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant
                         iconSize: Appearance.font.pixelSize.large
                     }
-                    StyledText {
+                    BarText {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         text: ShellUpdates.lastError
@@ -407,7 +407,7 @@ MouseArea {
                 }
 
                 // Hint
-                StyledText {
+                BarText {
                     visible: !ShellUpdates.isUpdating
                     text: Translation.tr("Click for details · Right-click to dismiss")
                     font.pixelSize: Appearance.font.pixelSize.smallest

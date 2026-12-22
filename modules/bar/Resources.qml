@@ -11,7 +11,8 @@ MouseArea {
     id: root
     property bool borderless: Config.options?.bar?.borderless ?? false
     property bool alwaysShowAllResources: false
-    implicitWidth: rowLayout.implicitWidth + rowLayout.anchors.leftMargin + rowLayout.anchors.rightMargin
+    property bool compact: false   // modo turbo: solo un icono; el detalle queda en el popup
+    implicitWidth: compact ? compactIcon.implicitWidth + 24 : rowLayout.implicitWidth + rowLayout.anchors.leftMargin + rowLayout.anchors.rightMargin
     implicitHeight: Appearance.sizes.barHeight
     hoverEnabled: true
 
@@ -44,6 +45,21 @@ MouseArea {
     readonly property color iconColor: Appearance.inirEverywhere ? Appearance.inir.colText : Appearance.colors.colOnSurfaceVariant
     readonly property color warnColor: Appearance.inirEverywhere ? Appearance.inir.colError : Appearance.colors.colError
 
+    readonly property bool memoryWarn: ResourceUsage.memoryUsedPercentage * 100 >= (Config.options?.bar?.resources?.memoryWarningThreshold ?? 90)
+    readonly property bool cpuWarn: ResourceUsage.cpuUsage * 100 >= (Config.options?.bar?.resources?.cpuWarningThreshold ?? 90)
+    readonly property bool tempWarn: shownTemp >= (Config.options?.bar?.resources?.tempWarningThreshold ?? 80)
+
+    MaterialSymbol {   // se pone rojo si RAM, CPU o temperatura pasan su umbral
+        id: compactIcon
+        visible: root.compact
+        anchors.centerIn: parent
+        anchors.horizontalCenterOffset: 6
+        text: "speed"
+        fill: 1
+        iconSize: Appearance.font.pixelSize.larger
+        color: root.memoryWarn || root.cpuWarn || root.tempWarn ? root.warnColor : root.iconColor
+    }
+
     component Stat: RowLayout {
         property string icon
         property string value
@@ -57,7 +73,7 @@ MouseArea {
             iconSize: Appearance.font.pixelSize.normal
             color: parent.warn ? root.warnColor : root.iconColor
         }
-        StyledText {
+        BarText {
             Layout.alignment: Qt.AlignVCenter
             font.pixelSize: Appearance.font.pixelSize.small
             color: parent.warn ? root.warnColor : root.textColor
@@ -67,6 +83,7 @@ MouseArea {
 
     RowLayout {
         id: rowLayout
+        visible: !root.compact
         spacing: 10
         anchors.fill: parent
         anchors.leftMargin: 6
@@ -75,18 +92,18 @@ MouseArea {
         Stat {   // RAM usada en GB
             icon: "memory"
             value: `${(ResourceUsage.memoryUsed / (1024 * 1024)).toFixed(1)} GB`
-            warn: ResourceUsage.memoryUsedPercentage * 100 >= (Config.options?.bar?.resources?.memoryWarningThreshold ?? 90)
+            warn: root.memoryWarn
         }
         Stat {   // CPU en %
             icon: "planner_review"
             value: `${Math.round(ResourceUsage.cpuUsage * 100)}%`
-            warn: ResourceUsage.cpuUsage * 100 >= (Config.options?.bar?.resources?.cpuWarningThreshold ?? 90)
+            warn: root.cpuWarn
         }
         Stat {   // Temperatura en °C
             icon: "thermostat"
             visible: root.shownTemp > 0
             value: `${root.shownTemp}°C`
-            warn: root.shownTemp >= (Config.options?.bar?.resources?.tempWarningThreshold ?? 80)
+            warn: root.tempWarn
         }
         Stat {   // Consumo en W (UPower)
             icon: Battery.isCharging ? "power" : "bolt"
@@ -103,5 +120,7 @@ MouseArea {
 
     ResourcesPopup {
         hoverTarget: root
+        cpuTemp: root.shownTemp
+        showPower: root.compact
     }
 }

@@ -76,7 +76,7 @@ Item {
                 font.pixelSize: Appearance.font.pixelSize.small
             }
 
-            StyledText {
+            BarText {
                 id: percentageText
                 anchors.centerIn: parent
                 color: root.warning ? (Appearance.zzzEverywhere ? Appearance.zzz.signal : Appearance.colors.colError)

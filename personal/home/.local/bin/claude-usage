@@ -50,7 +50,8 @@ def main():
                     error = f'http-{e.code}'
                     if e.code == 429:
                         wait = e.headers.get('retry-after') or ''
-                        c['retry_at'] = int(now) + (int(wait) if wait.isdigit() else 300)
+                        # a veces manda retry-after: 0 y sigue bloqueando
+                        c['retry_at'] = int(now) + max(300, int(wait) if wait.isdigit() else 0)
                 except Exception as e:
                     error = type(e).__name__
             f.seek(0); f.truncate(); json.dump(c, f)

@@ -1081,6 +1081,11 @@ Item { // Bar content region
             }
         }
 
+        TurboBackdrop {
+            anchors.fill: parent
+            active: root._moduleShown("turboMedia", "left")
+        }
+
         EditorialPaperStack {
             anchors.fill: parent
             visible: barBackground.editorialPaperStackActive

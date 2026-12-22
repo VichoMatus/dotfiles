@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import qs.modules.common
 import qs.modules.common.widgets
+import qs.modules.common.functions
 import qs.modules.mediaControls.components
 import qs.services
 import Quickshell.Services.Mpris
@@ -84,7 +85,7 @@ MouseArea {
             text: root.detail
             elide: Text.ElideRight
             font.pixelSize: Appearance.font.pixelSize.small
-            color: root.subColor
+            color: ColorUtils.applyAlpha(root.textColor, 0.75)   // sobre el fondo de carátula el gris se pierde
         }
     }
 
